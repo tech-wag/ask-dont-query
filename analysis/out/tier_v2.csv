@@ -1,0 +1,19 @@
+dataset,tier,label,baseline,grounded,sample_rows
+enterprise,E1,Claude Haiku 4.5,5.0,95.0,50.0
+enterprise,E1,Claude Sonnet 5.5,10.0,100.0,80.0
+enterprise,E1,Gemini 3.5 Flash-Lite,5.0,85.0,65.0
+enterprise,E2,Claude Haiku 4.5,30.0,90.0,60.0
+enterprise,E2,Claude Sonnet 5.5,30.0,100.0,80.0
+enterprise,E2,Gemini 3.5 Flash-Lite,30.0,90.0,50.0
+football,T1,Claude Haiku 4.5,87.0,93.0,93.0
+football,T1,Claude Sonnet 5.5,100.0,100.0,100.0
+football,T1,Gemini 3.5 Flash-Lite,87.0,100.0,93.0
+football,T2,Claude Haiku 4.5,20.0,75.0,20.0
+football,T2,Claude Sonnet 5.5,85.0,100.0,75.0
+football,T2,Gemini 3.5 Flash-Lite,60.0,84.0,60.0
+football,T3,Claude Haiku 4.5,30.0,80.0,20.0
+football,T3,Claude Sonnet 5.5,100.0,90.0,100.0
+football,T3,Gemini 3.5 Flash-Lite,89.0,100.0,100.0
+football,T4,Claude Haiku 4.5,90.0,100.0,100.0
+football,T4,Claude Sonnet 5.5,100.0,100.0,100.0
+football,T4,Gemini 3.5 Flash-Lite,90.0,100.0,100.0

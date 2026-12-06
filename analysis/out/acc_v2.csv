@@ -1,0 +1,19 @@
+dataset,label,condition,n,k,tin,tout,pct
+enterprise,Claude Haiku 4.5,baseline,30,4,193.96666666666667,51.9,13.3
+enterprise,Claude Haiku 4.5,grounded,30,28,1211.2666666666667,55.766666666666666,93.3
+enterprise,Claude Haiku 4.5,sample_rows,30,16,609.9666666666667,59.166666666666664,53.3
+enterprise,Claude Sonnet 5.5,baseline,30,5,344.56666666666666,218.33333333333334,16.7
+enterprise,Claude Sonnet 5.5,grounded,30,30,1582.1333333333334,116.86666666666666,100.0
+enterprise,Claude Sonnet 5.5,sample_rows,30,24,814.5666666666667,220.76666666666668,80.0
+enterprise,Gemini 3.5 Flash-Lite,baseline,30,4,184.16666666666666,40.833333333333336,13.3
+enterprise,Gemini 3.5 Flash-Lite,grounded,30,26,1171.0333333333333,46.2,86.7
+enterprise,Gemini 3.5 Flash-Lite,sample_rows,30,18,597.1666666666666,44.1,60.0
+football,Claude Haiku 4.5,baseline,55,29,239.6909090909091,61.50909090909091,52.7
+football,Claude Haiku 4.5,grounded,55,47,1743.1636363636364,58.90909090909091,85.5
+football,Claude Haiku 4.5,sample_rows,55,30,662.6909090909091,62.018181818181816,54.5
+football,Claude Sonnet 5.5,baseline,55,52,389.5272727272727,149.8,94.5
+football,Claude Sonnet 5.5,grounded,55,54,2459.2545454545457,128.27272727272728,98.2
+football,Claude Sonnet 5.5,sample_rows,55,50,962.5272727272727,124.83636363636364,90.9
+football,Gemini 3.5 Flash-Lite,baseline,54,42,232.09259259259258,44.111111111111114,77.8
+football,Gemini 3.5 Flash-Lite,grounded,53,50,1641.754716981132,47.0,94.3
+football,Gemini 3.5 Flash-Lite,sample_rows,54,45,675.5,44.51851851851852,83.3

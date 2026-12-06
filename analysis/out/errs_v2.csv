@@ -1,0 +1,7 @@
+dataset,condition,logic,other,schema,value
+enterprise,baseline,2,0,0,75
+enterprise,grounded,0,0,0,6
+enterprise,sample_rows,1,0,0,31
+football,baseline,3,0,0,38
+football,grounded,1,2,1,8
+football,sample_rows,3,0,3,33

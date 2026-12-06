@@ -1,0 +1,13 @@
+dataset,label,condition,0,1,2,mean,min,max
+insurance,Flash-Lite 3.5,baseline,13.3,13.3,13.3,13.3,13.3,13.3
+insurance,Flash-Lite 3.5,grounded,93.3,93.3,96.7,94.4,93.3,96.7
+insurance,Haiku 4.5,baseline,16.7,13.3,16.7,15.6,13.3,16.7
+insurance,Haiku 4.5,grounded,73.3,73.3,70.0,72.2,70.0,73.3
+insurance,Sonnet 5.5,baseline,23.3,33.3,23.3,26.6,23.3,33.3
+insurance,Sonnet 5.5,grounded,100.0,100.0,100.0,100.0,100.0,100.0
+lending,Flash-Lite 3.5,baseline,13.3,10.0,10.0,11.1,10.0,13.3
+lending,Flash-Lite 3.5,grounded,86.7,86.7,83.3,85.6,83.3,86.7
+lending,Haiku 4.5,baseline,13.3,13.3,10.0,12.2,10.0,13.3
+lending,Haiku 4.5,grounded,93.3,86.7,93.3,91.1,86.7,93.3
+lending,Sonnet 5.5,baseline,16.7,23.3,20.0,20.0,16.7,23.3
+lending,Sonnet 5.5,grounded,100.0,100.0,100.0,100.0,100.0,100.0
