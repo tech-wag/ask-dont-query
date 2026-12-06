@@ -1,5 +1,7 @@
 # Ask, Don't Query
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24883188.svg)](https://doi.org/10.5281/zenodo.24883188)
+
 Code, questions and results for the paper **"Ask, Don't Query: Content-Grounded, Model-Agnostic Text-to-SQL for Business Users."**
 
 Large language models write fluent SQL but often guess how data are stored: that "active" is `'Active'` rather than `ACTV`, `Active` and `actv`, or that a date column holds ISO dates rather than `YYYYMMDD` strings. This repository implements a lightweight fix, an offline **column profile** of the database plus **question-time value retrieval**, both independent of the model that writes the SQL, and the full evaluation behind the paper.
