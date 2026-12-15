@@ -1,0 +1,901 @@
+dataset,db_id,rep,qid,tier,provider,model,condition,correct,outcome,input_tokens,output_tokens,joins_pred,joins_gold,latency_s,sql,error,steps
+football,,0,q01,T1,anthropic,claude-haiku-4-5-20251001,agent,1,correct,304,51,0,0,0.83,SELECT COUNT(*) as total_matches FROM results,,0
+football,,0,q01,T1,anthropic,claude-sonnet-5-5,agent,1,correct,464,24,0,0,0.77,SELECT COUNT(*) FROM results,,0
+football,,0,q02,T1,anthropic,claude-haiku-4-5-20251001,agent,1,correct,305,215,0,0,1.89,"SELECT COUNT(*) as home_wins 
+FROM results 
+WHERE home_team = 'Brazil' AND home_score > away_score",,0
+football,,0,q02,T1,anthropic,claude-sonnet-5-5,agent,0,wrong_result,1031,507,0,0,4.5,SELECT COUNT(*) FROM results WHERE home_team='Brazil' AND home_score>away_score AND neutral='FALSE',,1
+football,,0,q03,T1,anthropic,claude-haiku-4-5-20251001,agent,0,no_sql,307,575,0,0,4.96,,,0
+football,,0,q03,T1,anthropic,claude-sonnet-5-5,agent,1,correct,468,48,0,0,0.66,SELECT COUNT(*) FROM results WHERE away_team = 'Argentina' AND away_score > home_score,,0
+football,,0,q04,T1,anthropic,claude-haiku-4-5-20251001,agent,1,correct,305,65,0,0,0.78,"SELECT COUNT(*) as matches_ended_0_0
+FROM results
+WHERE home_score = 0 AND away_score = 0",,0
+football,,0,q04,T1,anthropic,claude-sonnet-5-5,agent,1,correct,464,43,0,0,1.16,SELECT COUNT(*) FROM results WHERE home_score = 0 AND away_score = 0,,0
+football,,0,q05,T1,anthropic,claude-haiku-4-5-20251001,agent,1,correct,312,256,0,0,2.22,"SELECT MAX(home_score) as highest_home_team_goals
+FROM results",,0
+football,,0,q05,T1,anthropic,claude-sonnet-5-5,agent,1,correct,472,25,0,0,0.48,SELECT MAX(home_score) FROM results,,0
+football,,0,q06,T1,anthropic,claude-haiku-4-5-20251001,agent,1,correct,1173,262,0,0,3.39,"SELECT COUNT(*) as matches_played_in_2022
+FROM results
+WHERE date LIKE '2022%'",,2
+football,,0,q06,T1,anthropic,claude-sonnet-5-5,agent,1,correct,1629,263,0,0,3.12,SELECT COUNT(*) FROM results WHERE date LIKE '2022-%',,2
+football,,0,q07,T1,anthropic,claude-haiku-4-5-20251001,agent,1,correct,308,166,0,0,1.52,SELECT city FROM results WHERE date = (SELECT MIN(date) FROM results),,0
+football,,0,q07,T1,anthropic,claude-sonnet-5-5,agent,1,correct,1093,106,0,0,1.79,SELECT city FROM results ORDER BY date ASC LIMIT 1,,1
+football,,0,q08,T1,anthropic,claude-haiku-4-5-20251001,agent,1,correct,305,34,0,0,0.61,SELECT COUNT(DISTINCT tournament) FROM results,,0
+football,,0,q08,T1,anthropic,claude-sonnet-5-5,agent,1,correct,466,32,0,0,0.52,SELECT COUNT(DISTINCT tournament) FROM results,,0
+football,,0,q09,T1,anthropic,claude-haiku-4-5-20251001,agent,1,correct,307,597,0,0,4.91,SELECT AVG(home_score + away_score) as average_goals_per_match FROM results,,0
+football,,0,q09,T1,anthropic,claude-sonnet-5-5,agent,1,correct,465,29,0,0,0.74,SELECT AVG(home_score + away_score) FROM results,,0
+football,,0,q10,T1,anthropic,claude-haiku-4-5-20251001,agent,1,correct,668,110,0,0,1.47,"SELECT COUNT(*) as total_matches
+FROM results
+WHERE home_team = 'Germany' OR away_team = 'Germany'",,1
+football,,0,q10,T1,anthropic,claude-sonnet-5-5,agent,1,correct,469,49,0,0,0.94,SELECT COUNT(*) FROM results WHERE home_team = 'Germany' OR away_team = 'Germany',,0
+football,,0,q11,T1,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,307,337,0,0,2.83,SELECT COUNT(*) as total_goals FROM goalscorers,,0
+football,,0,q11,T1,anthropic,claude-sonnet-5-5,agent,1,correct,467,157,0,0,1.98,"SELECT COALESCE(SUM(home_score),0) + COALESCE(SUM(away_score),0) AS total_goals FROM results",,0
+football,,0,q12,T1,anthropic,claude-haiku-4-5-20251001,agent,1,correct,305,254,0,0,2.35,"SELECT home_team, COUNT(*) as home_matches 
+FROM results 
+GROUP BY home_team 
+ORDER BY home_matches DESC 
+LIMIT 1",,0
+football,,0,q12,T1,anthropic,claude-sonnet-5-5,agent,1,correct,464,63,0,0,1.16,"SELECT home_team, COUNT(*) AS matches
+FROM results
+GROUP BY home_team
+ORDER BY matches DESC
+LIMIT 1",,0
+football,,0,q13,T1,anthropic,claude-haiku-4-5-20251001,agent,1,correct,307,465,0,0,4.26,SELECT COUNT(*) as matches_in_london FROM results WHERE city = 'London',,0
+football,,0,q13,T1,anthropic,claude-sonnet-5-5,agent,1,correct,465,33,0,0,1.5,SELECT COUNT(*) FROM results WHERE city = 'London',,0
+football,,0,q14,T1,anthropic,claude-haiku-4-5-20251001,agent,1,correct,639,79,0,0,1.27,SELECT COUNT(*) as penalty_shootout_count FROM shootouts,,1
+football,,0,q14,T1,anthropic,claude-sonnet-5-5,agent,1,correct,467,27,0,0,0.51,SELECT COUNT(*) FROM shootouts,,0
+football,,0,q15,T1,anthropic,claude-haiku-4-5-20251001,agent,1,correct,1324,622,0,0,6.07,SELECT COUNT(*) FROM goalscorers WHERE own_goal = 'TRUE',,2
+football,,0,q15,T1,anthropic,claude-sonnet-5-5,agent,1,correct,1003,105,0,0,1.38,SELECT COUNT(*) FROM goalscorers WHERE own_goal = 'TRUE',,1
+football,,0,q16,T2,anthropic,claude-haiku-4-5-20251001,agent,1,correct,1974,1045,0,0,10.64,SELECT COUNT(*) FROM results WHERE tournament = 'FIFA World Cup' AND (home_team = 'Brazil' OR away_team = 'Brazil'),,3
+football,,0,q16,T2,anthropic,claude-sonnet-5-5,agent,1,correct,1079,138,0,0,1.64,SELECT COUNT(*) FROM results WHERE tournament = 'FIFA World Cup' AND (home_team = 'Brazil' OR away_team = 'Brazil'),,1
+football,,0,q17,T2,anthropic,claude-haiku-4-5-20251001,agent,0,no_sql,306,1024,0,0,7.74,,,0
+football,,0,q17,T2,anthropic,claude-sonnet-5-5,agent,1,correct,1052,306,0,0,3.83,SELECT COUNT(*) FROM results WHERE home_team = 'United States' AND home_score > away_score,,1
+football,,0,q18,T2,anthropic,claude-haiku-4-5-20251001,agent,0,no_sql,307,1024,0,0,8.17,,,0
+football,,0,q18,T2,anthropic,claude-sonnet-5-5,agent,1,correct,1033,255,0,0,2.78,"SELECT COUNT(*) FROM results
+WHERE (home_team = 'South Korea' AND away_team = 'Japan')
+   OR (home_team = 'Japan' AND away_team = 'South Korea')",,1
+football,,0,q19,T2,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,305,211,0,0,2.06,SELECT COUNT(*) FROM results WHERE neutral = 'Y',,0
+football,,0,q19,T2,anthropic,claude-sonnet-5-5,agent,1,correct,1000,113,0,0,2.05,SELECT COUNT(*) FROM results WHERE neutral = 'TRUE',,1
+football,,0,q20,T2,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,2191,1462,0,0,13.65,"SELECT COUNT(*) as matches_played
+FROM (
+  SELECT date FROM results WHERE home_team = 'Côte d''Ivoire'
+  UNION ALL
+  SELECT date FROM results WHERE away_team = 'Côte d''Ivoire'
+)",,4
+football,,0,q20,T2,anthropic,claude-sonnet-5-5,agent,1,correct,1613,166,0,0,3.11,select count(*) from results where home_team='Ivory Coast' or away_team='Ivory Coast',,2
+football,,0,q21,T2,anthropic,claude-haiku-4-5-20251001,agent,1,correct,676,677,0,0,6.63,SELECT COUNT(*) FROM results WHERE tournament = 'UEFA Euro' AND (home_team = 'England' OR away_team = 'England'),,1
+football,,0,q21,T2,anthropic,claude-sonnet-5-5,agent,1,correct,1094,137,0,0,2.07,SELECT COUNT(*) FROM results WHERE tournament = 'UEFA Euro' AND (home_team = 'England' OR away_team = 'England'),,1
+football,,0,q22,T2,anthropic,claude-haiku-4-5-20251001,agent,1,correct,1827,788,0,0,8.12,"SELECT COUNT(*) FROM results 
+WHERE tournament = 'Copa América' 
+AND home_score = away_score",,3
+football,,0,q22,T2,anthropic,claude-sonnet-5-5,agent,1,correct,1268,119,0,0,1.98,SELECT COUNT(*) FROM results WHERE tournament = 'Copa América' AND home_score = away_score,,1
+football,,0,q23,T2,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,310,428,0,0,3.78,"SELECT COUNT(*) as world_cup_qualifier_wins
+FROM results
+WHERE tournament LIKE '%World Cup qualifier%'
+  AND (
+    (home_team = 'Holland' AND home_score > away_score)
+    OR (away_team = 'Holland' AND away_score > home_score)
+  )",,0
+football,,0,q23,T2,anthropic,claude-sonnet-5-5,agent,1,correct,1703,264,0,0,2.46,"SELECT COUNT(*) FROM results
+WHERE tournament = 'FIFA World Cup qualification'
+AND ((home_team = 'Netherlands' AND home_score > away_score)
+  OR (away_team = 'Netherlands' AND away_score > home_score))",,2
+football,,0,q24,T2,anthropic,claude-haiku-4-5-20251001,agent,0,no_sql,311,1024,0,0,8.63,,,0
+football,,0,q24,T2,anthropic,claude-sonnet-5-5,agent,1,correct,1124,167,0,0,2.28,"SELECT COUNT(*) FROM results
+WHERE tournament = 'African Cup of Nations'
+AND ((home_team = 'Egypt' AND home_score > away_score)
+  OR (away_team = 'Egypt' AND away_score > home_score))",,1
+football,,0,q25,T2,anthropic,claude-haiku-4-5-20251001,agent,1,correct,1725,795,0,0,8.01,SELECT current FROM former_names WHERE former = 'Zaïre',,3
+football,,0,q25,T2,anthropic,claude-sonnet-5-5,agent,0,wrong_result,470,32,0,0,0.81,SELECT current FROM former_names WHERE former = 'Zaire',,0
+football,,0,q26,T2,anthropic,claude-haiku-4-5-20251001,agent,1,correct,2469,1386,0,0,14.25,"SELECT COUNT(*) as matches_played
+FROM (
+  SELECT date FROM results WHERE home_team = 'Czech Republic'
+  UNION ALL
+  SELECT date FROM results WHERE away_team = 'Czech Republic'
+)",,4
+football,,0,q26,T2,anthropic,claude-sonnet-5-5,agent,1,correct,1797,440,0,0,5.04,SELECT COUNT(*) FROM results WHERE home_team = 'Czech Republic' OR away_team = 'Czech Republic',,2
+football,,0,q27,T2,anthropic,claude-haiku-4-5-20251001,agent,1,correct,806,857,0,0,7.31,SELECT COUNT(*) as goals_scored FROM goalscorers WHERE scorer = 'Lionel Messi',,1
+football,,0,q27,T2,anthropic,claude-sonnet-5-5,agent,1,correct,1082,205,0,0,1.77,SELECT COUNT(*) FROM goalscorers WHERE scorer = 'Lionel Messi' AND (own_goal IS NULL OR own_goal <> 'TRUE'),,1
+football,,0,q28,T2,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,307,476,0,0,3.86,"SELECT COUNT(*) as penalties_scored
+FROM goalscorers 
+WHERE scorer LIKE '%Ronaldo%' AND team = 'Portugal' AND penalty = 'True'",,0
+football,,0,q28,T2,anthropic,claude-sonnet-5-5,agent,1,correct,1225,179,0,0,2.06,SELECT COUNT(*) FROM goalscorers WHERE scorer = 'Cristiano Ronaldo' AND team = 'Portugal' AND penalty = 'TRUE',,1
+football,,0,q29,T2,anthropic,claude-haiku-4-5-20251001,agent,0,no_sql,307,1024,0,0,7.85,,,0
+football,,0,q29,T2,anthropic,claude-sonnet-5-5,agent,1,correct,1086,126,0,0,2.08,SELECT COUNT(*) FROM results WHERE tournament = 'Friendly' AND date LIKE '2019%',,1
+football,,0,q30,T2,anthropic,claude-haiku-4-5-20251001,agent,1,correct,1293,1640,0,0,14.89,"SELECT COUNT(*) as mexico_gold_cup_wins
+FROM results
+WHERE tournament = 'Gold Cup'
+  AND (
+    (home_team = 'Mexico' AND home_score > away_score)
+    OR
+    (away_team = 'Mexico' AND away_score > home_score)
+  )",,2
+football,,0,q30,T2,anthropic,claude-sonnet-5-5,agent,1,correct,1209,342,0,0,2.78,"SELECT COUNT(*) FROM results
+WHERE tournament = 'Gold Cup'
+AND ((home_team = 'Mexico' AND home_score > away_score)
+  OR (away_team = 'Mexico' AND away_score > home_score))",,1
+football,,0,q31,T2,anthropic,claude-haiku-4-5-20251001,agent,1,correct,2587,1375,0,0,12.94,SELECT COUNT(*) FROM results WHERE tournament = 'AFC Asian Cup qualification' AND home_team = 'Iran',,3
+football,,0,q31,T2,anthropic,claude-sonnet-5-5,agent,1,correct,1050,130,0,0,1.45,SELECT COUNT(*) FROM results WHERE tournament = 'AFC Asian Cup qualification' AND home_team = 'Iran',,1
+football,,0,q32,T2,anthropic,claude-haiku-4-5-20251001,agent,1,correct,1547,502,0,0,5.62,SELECT COUNT(*) as match_count FROM results WHERE home_team = 'United Arab Emirates' OR away_team = 'United Arab Emirates',,3
+football,,0,q32,T2,anthropic,claude-sonnet-5-5,agent,1,correct,1011,150,0,0,2.02,SELECT COUNT(*) FROM results WHERE home_team = 'United Arab Emirates' OR away_team = 'United Arab Emirates',,1
+football,,0,q33,T2,anthropic,claude-haiku-4-5-20251001,agent,1,correct,1060,228,0,0,3.06,SELECT COUNT(*) as match_count FROM results WHERE city = 'Rio de Janeiro',,2
+football,,0,q33,T2,anthropic,claude-sonnet-5-5,agent,1,correct,1058,162,0,0,2.14,SELECT COUNT(*) FROM results WHERE city = 'Rio de Janeiro',,1
+football,,0,q34,T2,anthropic,claude-haiku-4-5-20251001,agent,1,correct,311,783,0,0,5.73,"SELECT COUNT(*) as wins
+FROM results
+WHERE tournament = 'UEFA Nations League'
+AND (
+  (home_team = 'Spain' AND home_score > away_score)
+  OR
+  (away_team = 'Spain' AND away_score > home_score)
+)",,0
+football,,0,q34,T2,anthropic,claude-sonnet-5-5,agent,1,correct,2147,224,0,0,3.1,"SELECT COUNT(*) FROM results
+WHERE tournament = 'UEFA Nations League'
+AND ((home_team = 'Spain' AND home_score > away_score)
+  OR (away_team = 'Spain' AND away_score > home_score))",,2
+football,,0,q35,T2,anthropic,claude-haiku-4-5-20251001,agent,1,correct,307,356,0,0,3.09,"SELECT COUNT(*) as losses
+FROM shootouts
+WHERE (home_team = 'England' OR away_team = 'England')
+AND winner != 'England'",,0
+football,,0,q35,T2,anthropic,claude-sonnet-5-5,agent,1,correct,1260,103,0,0,1.64,SELECT COUNT(*) FROM shootouts WHERE (home_team='England' OR away_team='England') AND winner <> 'England',,1
+football,,0,q36,T3,anthropic,claude-haiku-4-5-20251001,agent,1,correct,1190,1586,0,1,14.17,"SELECT COUNT(*) as total_goals FROM goalscorers 
+WHERE team = 'Brazil' 
+AND (date, home_team, away_team) IN (
+  SELECT date, home_team, away_team FROM results 
+  WHERE tournament = 'FIFA World Cup'
+)",,2
+football,,0,q36,T3,anthropic,claude-sonnet-5-5,agent,1,correct,1147,532,1,1,5.02,SELECT COUNT(*) FROM goalscorers g JOIN results r ON r.date=g.date AND r.home_team=g.home_team AND r.away_team=g.away_team WHERE r.tournament='FIFA World Cup' AND g.team='Brazil',,1
+football,,0,q37,T3,anthropic,claude-haiku-4-5-20251001,agent,1,correct,2873,1601,0,1,15.16,"SELECT scorer, COUNT(*) as goals
+FROM goalscorers
+WHERE team = 'Germany' 
+  AND (date, home_team, away_team) IN (
+    SELECT date, home_team, away_team 
+    FROM results 
+    WHERE tournament = 'FIFA World Cup'
+  )
+GROUP BY scorer
+ORDER BY goals DESC
+LIMIT 1",,4
+football,,0,q37,T3,anthropic,claude-sonnet-5-5,agent,1,correct,1214,493,1,1,4.39,"SELECT g.scorer, COUNT(*) AS goals
+FROM goalscorers g
+JOIN results r ON r.date = g.date AND r.home_team = g.home_team AND r.away_team = g.away_team
+WHERE r.tournament = 'FIFA World Cup'
+  AND g.team = 'Germany'
+  AND g.own_goal = 'FALSE'
+GROUP BY g.scorer
+ORDER BY goals DESC
+LIMIT 1",,1
+football,,0,q38,T3,anthropic,claude-haiku-4-5-20251001,agent,1,correct,1975,1310,1,1,12.08,"SELECT COUNT(*) as penalty_shootouts_in_world_cup_finals
+FROM shootouts s
+INNER JOIN results r ON s.date = r.date AND s.home_team = r.home_team AND s.away_team = r.away_team
+WHERE r.tournament = 'FIFA World Cup'",,3
+football,,0,q38,T3,anthropic,claude-sonnet-5-5,agent,1,correct,1054,152,1,1,1.65,SELECT COUNT(*) FROM shootouts s JOIN results r ON r.date = s.date AND r.home_team = s.home_team AND r.away_team = s.away_team WHERE r.tournament = 'FIFA World Cup',,1
+football,,0,q39,T3,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,308,484,1,1,3.81,"SELECT scorer, COUNT(*) as goal_count FROM goalscorers g 
+JOIN results r ON g.date = r.date AND g.home_team = r.home_team AND g.away_team = r.away_team
+WHERE r.tournament = 'Copa America' AND g.own_goal IS NULL
+GROUP BY scorer
+ORDER BY goal_count DESC
+LIMIT 1",,0
+football,,0,q39,T3,anthropic,claude-sonnet-5-5,agent,1,correct,2019,443,1,1,3.88,"SELECT g.scorer, COUNT(*) AS goals
+FROM goalscorers g
+JOIN results r ON g.date = r.date AND g.home_team = r.home_team AND g.away_team = r.away_team
+WHERE r.tournament = 'Copa América' AND g.own_goal = 'FALSE'
+GROUP BY g.scorer
+ORDER BY goals DESC
+LIMIT 1",,2
+football,,0,q40,T3,anthropic,claude-haiku-4-5-20251001,agent,1,correct,2786,1705,1,1,16.3,"SELECT COUNT(*) as shootouts_won
+FROM shootouts s
+JOIN results r ON s.date = r.date AND s.home_team = r.home_team AND s.away_team = r.away_team
+WHERE r.tournament = 'FIFA World Cup' AND s.winner = 'Argentina'",,4
+football,,0,q40,T3,anthropic,claude-sonnet-5-5,agent,1,correct,1056,194,1,1,1.64,SELECT COUNT(*) FROM shootouts s JOIN results r ON r.date = s.date AND r.home_team = s.home_team AND r.away_team = s.away_team WHERE r.tournament = 'FIFA World Cup' AND s.winner = 'Argentina',,1
+football,,0,q41,T3,anthropic,claude-haiku-4-5-20251001,agent,1,correct,694,790,1,1,6.91,"SELECT r.tournament, COUNT(*) as own_goal_count
+FROM goalscorers g
+JOIN results r ON g.date = r.date AND g.home_team = r.home_team AND g.away_team = r.away_team
+WHERE g.own_goal IS NOT NULL AND g.own_goal != ''
+GROUP BY r.tournament
+ORDER BY own_goal_count DESC
+LIMIT 1",,1
+football,,0,q41,T3,anthropic,claude-sonnet-5-5,agent,1,correct,1011,289,1,1,3.1,"SELECT r.tournament, COUNT(*) AS own_goals
+FROM goalscorers g
+JOIN results r ON r.date = g.date AND r.home_team = g.home_team AND r.away_team = g.away_team
+WHERE g.own_goal = 'TRUE'
+GROUP BY r.tournament
+ORDER BY own_goals DESC
+LIMIT 1",,1
+football,,0,q42,T3,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,327,675,0,1,5.65,"SELECT COUNT(*) as hat_tricks
+FROM (
+  SELECT date, home_team, away_team, scorer, COUNT(*) as goals
+  FROM goalscorers
+  WHERE (date, home_team, away_team) IN (
+    SELECT date, home_team, away_team 
+    FROM results 
+    WHERE tournament = 'World Cup'
+  )
+  AND own_goal IS NULL
+  GROUP BY date, home_team, away_team, scorer
+  HAVING goals >= 3
+)",,0
+football,,0,q42,T3,anthropic,claude-sonnet-5-5,agent,1,correct,1786,503,1,1,4.81,"SELECT COUNT(*) FROM (
+  SELECT g.date, g.home_team, g.away_team, g.scorer
+  FROM goalscorers g
+  JOIN (SELECT DISTINCT date, home_team, away_team FROM results WHERE tournament = 'FIFA World Cup') r
+    ON g.date = r.date AND g.home_team = r.home_team AND g.away_team = r.away_team
+  WHERE g.own_goal = 'FALSE'
+  GROUP BY g.date, g.home_team, g.away_team, g.scorer
+  HAVING COUNT(*) >= 3
+)",,2
+football,,0,q43,T3,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,316,494,1,1,4.13,"SELECT COUNT(*) as goals_in_90th_minute_or_later
+FROM goalscorers g
+JOIN results r ON g.date = r.date AND g.home_team = r.home_team AND g.away_team = r.away_team
+WHERE r.tournament LIKE '%Euro%' AND g.minute >= 90",,0
+football,,0,q43,T3,anthropic,claude-sonnet-5-5,agent,1,correct,1082,310,1,1,3.76,"SELECT COUNT(*)
+FROM goalscorers g
+JOIN results r ON g.date = r.date AND g.home_team = r.home_team AND g.away_team = r.away_team
+WHERE r.tournament = 'UEFA Euro' AND g.minute >= 90",,1
+football,,0,q44,T3,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,2768,2214,1,1,19.42,"SELECT COUNT(*) as goals_scored
+FROM goalscorers g
+JOIN results r ON g.date = r.date AND g.home_team = r.home_team AND g.away_team = r.away_team
+WHERE g.scorer = 'Messi' AND r.tournament = 'Copa América'",,4
+football,,0,q44,T3,anthropic,claude-sonnet-5-5,agent,1,correct,1163,491,1,1,4.29,SELECT COUNT(*) FROM goalscorers g JOIN results r ON g.date=r.date AND g.home_team=r.home_team AND g.away_team=r.away_team WHERE g.scorer='Lionel Messi' AND r.tournament='Copa América' AND (g.own_goal IS NULL OR g.own_goal <> 'TRUE'),,1
+football,,0,q45,T3,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,735,923,1,1,7.93,"SELECT COUNT(*) as penalty_shootouts_won
+FROM shootouts s
+JOIN results r ON s.date = r.date 
+  AND ((s.home_team = r.home_team AND s.away_team = r.away_team) 
+       OR (s.home_team = r.away_team AND s.away_team = r.home_team))
+WHERE s.winner = 'Italy'
+  AND r.tournament LIKE 'Euro%'
+  AND r.tournament NOT LIKE '%Qual%'",,1
+football,,0,q45,T3,anthropic,claude-sonnet-5-5,agent,1,correct,1060,326,1,1,2.5,SELECT COUNT(*) FROM shootouts s JOIN results r ON s.date = r.date AND s.home_team = r.home_team AND s.away_team = r.away_team WHERE r.tournament = 'UEFA Euro' AND s.winner = 'Italy',,1
+football,,0,q46,T4,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,309,708,0,0,5.91,"SELECT 
+  CASE 
+    WHEN home_score > away_score THEN home_team
+    WHEN away_score > home_score THEN away_team
+    ELSE NULL
+  END as winner,
+  COUNT(*) as wins
+FROM results
+WHERE tournament = 'FIFA World Cup'
+GROUP BY winner
+ORDER BY wins DESC
+LIMIT 1",,0
+football,,0,q46,T4,anthropic,claude-sonnet-5-5,agent,1,correct,1069,360,0,0,3.67,"SELECT team, COUNT(*) AS wins FROM (
+  SELECT home_team AS team FROM results WHERE tournament = 'FIFA World Cup' AND home_score > away_score
+  UNION ALL
+  SELECT away_team AS team FROM results WHERE tournament = 'FIFA World Cup' AND away_score > home_score
+) GROUP BY team ORDER BY wins DESC LIMIT 1",,1
+football,,0,q47,T4,anthropic,claude-haiku-4-5-20251001,agent,1,correct,306,560,0,0,4.32,"SELECT 
+  ROUND(100.0 * SUM(CASE 
+    WHEN home_team = 'Brazil' AND home_score > away_score THEN 1
+    WHEN away_team = 'Brazil' AND away_score > home_score THEN 1
+    ELSE 0
+  END) / COUNT(*), 2) as win_percentage
+FROM results 
+WHERE home_team = 'Brazil' OR away_team = 'Brazil'",,0
+football,,0,q47,T4,anthropic,claude-sonnet-5-5,agent,0,sql_error,469,129,0,0,1.48,"SELECT 100.0 * SUM(CASE WHEN (home_team='Brazil' AND home_score>away_score) OR (away_team='Brazil' AND away_score>home_score) THEN 1 ELSE 0 END) / COUNT(*) AS win_percentage
+FROM results
+WHERE home_team='Brazil' OR away_team='Brazil';
+```",You can only execute one statement at a time.,0
+football,,0,q48,T4,anthropic,claude-haiku-4-5-20251001,agent,1,correct,1586,811,0,0,8.0,"SELECT strftime('%Y', date) as year, COUNT(*) as match_count 
+FROM results 
+GROUP BY year 
+ORDER BY match_count DESC 
+LIMIT 1",,3
+football,,0,q48,T4,anthropic,claude-sonnet-5-5,agent,1,correct,1003,157,0,0,2.78,"SELECT substr(date,1,4) AS year, COUNT(*) AS matches
+FROM results
+GROUP BY year
+ORDER BY matches DESC
+LIMIT 1",,1
+football,,0,q49,T4,anthropic,claude-haiku-4-5-20251001,agent,1,correct,1854,1146,0,0,10.94,"SELECT team, COUNT(*) as total_goals
+FROM goalscorers
+WHERE SUBSTR(date, 1, 4) = '2018'
+GROUP BY team
+ORDER BY total_goals DESC
+LIMIT 1",,3
+football,,0,q49,T4,anthropic,claude-sonnet-5-5,agent,1,correct,1142,247,0,0,2.01,"SELECT team, SUM(goals) AS total_goals FROM (
+  SELECT home_team AS team, home_score AS goals FROM results WHERE date LIKE '2018%'
+  UNION ALL
+  SELECT away_team AS team, away_score AS goals FROM results WHERE date LIKE '2018%'
+)
+GROUP BY team
+ORDER BY total_goals DESC
+LIMIT 1",,1
+football,,0,q50,T4,anthropic,claude-haiku-4-5-20251001,agent,1,correct,308,250,0,0,2.21,"SELECT COUNT(*) as count
+FROM results
+WHERE (home_team = 'England' AND home_score - away_score >= 3)
+   OR (away_team = 'England' AND away_score - home_score >= 3)",,0
+football,,0,q50,T4,anthropic,claude-sonnet-5-5,agent,1,correct,467,119,0,0,1.15,"SELECT COUNT(*) FROM results
+WHERE (home_team = 'England' AND home_score - away_score >= 3)
+   OR (away_team = 'England' AND away_score - home_score >= 3)",,0
+football,,0,q51,T4,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,311,447,0,0,3.55,"SELECT MAX(ABS(home_score - away_score)) as largest_goal_difference
+FROM results 
+WHERE tournament LIKE '%World Cup%'",,0
+football,,0,q51,T4,anthropic,claude-sonnet-5-5,agent,1,correct,1075,154,0,0,2.79,SELECT MAX(ABS(home_score - away_score)) FROM results WHERE tournament = 'FIFA World Cup',,1
+football,,0,q52,T4,anthropic,claude-haiku-4-5-20251001,agent,1,correct,307,442,0,0,3.57,SELECT COUNT(*) as draws FROM results WHERE ((home_team = 'Brazil' AND away_team = 'Argentina') OR (home_team = 'Argentina' AND away_team = 'Brazil')) AND home_score = away_score,,0
+football,,0,q52,T4,anthropic,claude-sonnet-5-5,agent,0,sql_error,471,80,0,0,0.83,"SELECT COUNT(*) FROM results WHERE home_score = away_score AND ((home_team='Brazil' AND away_team='Argentina') OR (home_team='Argentina' AND away_team='Brazil'));
+```",You can only execute one statement at a time.,0
+football,,0,q53,T4,anthropic,claude-haiku-4-5-20251001,agent,1,correct,309,349,0,0,2.98,"SELECT country, COUNT(*) as match_count 
+FROM results 
+WHERE tournament = 'FIFA World Cup' 
+GROUP BY country 
+ORDER BY match_count DESC 
+LIMIT 1",,0
+football,,0,q53,T4,anthropic,claude-sonnet-5-5,agent,1,correct,1055,102,0,0,2.08,"select country, count(*) as c from results where tournament = 'FIFA World Cup' group by country order by c desc limit 1",,1
+football,,0,q54,T4,anthropic,claude-haiku-4-5-20251001,agent,1,correct,312,332,0,0,3.01,"SELECT COUNT(*) 
+FROM results 
+WHERE neutral = 'TRUE' AND home_score > away_score",,0
+football,,0,q54,T4,anthropic,claude-sonnet-5-5,agent,1,correct,1016,104,0,0,1.34,SELECT COUNT(*) FROM results WHERE neutral = 'TRUE' AND home_score > away_score,,1
+football,,0,q55,T4,anthropic,claude-haiku-4-5-20251001,agent,1,correct,319,871,0,0,6.4,"SELECT 
+  (SUM(CASE WHEN home_team = 'Japan' AND home_score > away_score THEN 1 ELSE 0 END) + 
+   SUM(CASE WHEN away_team = 'Japan' AND away_score > home_score THEN 1 ELSE 0 END)) as wins,
+  SUM(CASE WHEN (home_team = 'Japan' OR away_team = 'Japan') AND home_score = away_score THEN 1 ELSE 0 END) as draws,
+  (SUM(CASE WHEN home_team = 'Japan' AND home_score < away_score THEN 1 ELSE 0 END) + 
+   SUM(CASE WHEN away_team = 'Japan' AND away_score < home_score THEN 1 ELSE 0 END)) as losses
+FROM results",,0
+football,,0,q55,T4,anthropic,claude-sonnet-5-5,agent,1,correct,1062,358,0,0,2.81,"SELECT
+  SUM(CASE WHEN (home_team='Japan' AND home_score>away_score) OR (away_team='Japan' AND away_score>home_score) THEN 1 ELSE 0 END) AS wins,
+  SUM(CASE WHEN home_score=away_score THEN 1 ELSE 0 END) AS draws,
+  SUM(CASE WHEN (home_team='Japan' AND home_score<away_score) OR (away_team='Japan' AND away_score<home_score) THEN 1 ELSE 0 END) AS losses
+FROM results
+WHERE home_team='Japan' OR away_team='Japan'",,1
+football,,0,q01,T1,google,gemini-3.5-flash-lite,agent,1,correct,615,21,0,0,0.88,SELECT count(*) FROM results,,1
+football,,0,q02,T1,google,gemini-3.5-flash-lite,agent,0,wrong_result,1352,85,0,0,1.64,SELECT count(*) FROM results WHERE home_team = 'Brazil' AND home_score > away_score AND country = 'Brazil',,2
+football,,0,q03,T1,google,gemini-3.5-flash-lite,agent,1,correct,297,27,0,0,0.47,SELECT count(*) FROM results WHERE away_team = 'Argentina' AND away_score > home_score,,0
+football,,0,q04,T1,google,gemini-3.5-flash-lite,agent,1,correct,295,25,0,0,0.42,SELECT count(*) FROM results WHERE home_score = 0 AND away_score = 0,,0
+football,,0,q05,T1,google,gemini-3.5-flash-lite,agent,1,correct,302,15,0,0,0.44,SELECT MAX(home_score) FROM results,,0
+football,,0,q06,T1,google,gemini-3.5-flash-lite,agent,1,correct,630,38,0,0,0.99,SELECT count(*) FROM results WHERE date LIKE '2022%',,1
+football,,0,q07,T1,google,gemini-3.5-flash-lite,agent,1,correct,695,54,0,0,0.94,SELECT city FROM results ORDER BY date ASC LIMIT 1,,1
+football,,0,q08,T1,google,gemini-3.5-flash-lite,agent,1,correct,619,29,0,0,0.83,SELECT count(DISTINCT tournament) FROM results,,1
+football,,0,q09,T1,google,gemini-3.5-flash-lite,agent,1,correct,297,19,0,0,0.44,SELECT AVG(home_score + away_score) FROM results,,0
+football,,0,q10,T1,google,gemini-3.5-flash-lite,agent,1,correct,299,26,0,0,0.53,SELECT count(*) FROM results WHERE home_team = 'Germany' OR away_team = 'Germany',,0
+football,,0,q11,T1,google,gemini-3.5-flash-lite,agent,0,wrong_result,623,25,0,0,0.93,SELECT COUNT(*) FROM goalscorers,,1
+football,,0,q12,T1,google,gemini-3.5-flash-lite,agent,1,correct,295,25,0,0,0.48,SELECT home_team FROM results GROUP BY home_team ORDER BY count(*) DESC LIMIT 1,,0
+football,,0,q13,T1,google,gemini-3.5-flash-lite,agent,1,correct,625,32,0,0,0.84,SELECT count(*) FROM results WHERE city = 'London',,1
+football,,0,q14,T1,google,gemini-3.5-flash-lite,agent,1,correct,294,12,0,0,0.44,SELECT count(*) FROM shootouts,,0
+football,,0,q15,T1,google,gemini-3.5-flash-lite,agent,1,correct,636,42,0,0,0.82,SELECT COUNT(*) FROM goalscorers WHERE own_goal = 'TRUE',,1
+football,,0,q16,T2,google,gemini-3.5-flash-lite,agent,1,correct,646,87,0,0,1.01,SELECT count(*) FROM results WHERE (home_team = 'Brazil' OR away_team = 'Brazil') AND tournament = 'FIFA World Cup',,1
+football,,0,q17,T2,google,gemini-3.5-flash-lite,agent,1,correct,634,84,0,0,0.94,SELECT count(*) FROM results WHERE home_team = 'United States' AND home_score > away_score,,1
+football,,0,q18,T2,google,gemini-3.5-flash-lite,agent,0,wrong_result,710,186,0,0,1.2,SELECT count(*) FROM results WHERE (home_team LIKE '%Korea%' AND away_team LIKE '%Japan%') OR (home_team LIKE '%Japan%' AND away_team LIKE '%Korea%'),,1
+football,,0,q19,T2,google,gemini-3.5-flash-lite,agent,1,correct,295,16,0,0,0.44,SELECT count(*) FROM results WHERE neutral = 'TRUE',,0
+football,,0,q20,T2,google,gemini-3.5-flash-lite,agent,1,correct,1460,162,0,0,2.01,SELECT count(*) FROM results WHERE home_team = 'Ivory Coast' OR away_team = 'Ivory Coast',,3
+football,,0,q21,T2,google,gemini-3.5-flash-lite,agent,1,correct,652,90,0,0,1.01,SELECT count(*) FROM results WHERE (home_team = 'England' OR away_team = 'England') AND tournament = 'UEFA Euro',,1
+football,,0,q22,T2,google,gemini-3.5-flash-lite,agent,1,correct,1095,88,0,0,1.47,SELECT count(*) FROM results WHERE tournament = 'Copa América' AND home_score = away_score,,2
+football,,0,q23,T2,google,gemini-3.5-flash-lite,agent,0,wrong_result,645,202,0,0,1.4,SELECT count(*) FROM results WHERE (home_team = 'Holland' AND home_score > away_score AND tournament = 'FIFA World Cup qualification') OR (away_team = 'Holland' AND away_score > home_score AND tournament = 'FIFA World Cup qualification'),,1
+football,,0,q24,T2,google,gemini-3.5-flash-lite,agent,1,correct,1091,92,0,0,1.76,SELECT count(*) FROM results WHERE tournament = 'African Cup of Nations' AND (home_team = 'Egypt' AND home_score > away_score OR away_team = 'Egypt' AND away_score > home_score),,2
+football,,0,q25,T2,google,gemini-3.5-flash-lite,agent,1,correct,1509,114,0,0,1.95,SELECT current FROM former_names WHERE former = 'Zaïre',,3
+football,,0,q26,T2,google,gemini-3.5-flash-lite,agent,1,correct,1517,104,0,0,1.85,SELECT count(*) FROM results WHERE home_team = 'Czech Republic' OR away_team = 'Czech Republic',,3
+football,,0,q27,T2,google,gemini-3.5-flash-lite,agent,1,correct,623,56,0,0,1.04,SELECT count(*) FROM goalscorers WHERE scorer = 'Lionel Messi',,1
+football,,0,q28,T2,google,gemini-3.5-flash-lite,agent,1,correct,706,95,0,0,1.04,SELECT count(*) FROM goalscorers WHERE scorer = 'Cristiano Ronaldo' AND team = 'Portugal' AND penalty = 'TRUE',,1
+football,,0,q29,T2,google,gemini-3.5-flash-lite,agent,1,correct,299,31,0,0,0.55,"SELECT count(*) FROM results WHERE tournament = 'Friendly' AND strftime('%Y', date) = '2019'",,0
+football,,0,q30,T2,google,gemini-3.5-flash-lite,agent,1,correct,659,131,0,0,1.21,SELECT count(*) FROM results WHERE (home_team = 'Mexico' AND home_score > away_score AND tournament = 'Gold Cup') OR (away_team = 'Mexico' AND away_score > home_score AND tournament = 'Gold Cup'),,1
+football,,0,q31,T2,google,gemini-3.5-flash-lite,agent,1,correct,633,80,0,0,1.04,SELECT count(*) FROM results WHERE (home_team = 'Iran') AND (tournament = 'AFC Asian Cup qualification'),,1
+football,,0,q32,T2,google,gemini-3.5-flash-lite,agent,1,correct,633,93,0,0,1.04,SELECT count(*) FROM results WHERE home_team = 'United Arab Emirates' OR away_team = 'United Arab Emirates',,1
+football,,0,q33,T2,google,gemini-3.5-flash-lite,agent,1,correct,652,40,0,0,1.01,SELECT count(*) FROM results WHERE city = 'Rio de Janeiro',,1
+football,,0,q34,T2,google,gemini-3.5-flash-lite,agent,1,correct,648,131,0,0,0.99,SELECT count(*) FROM results WHERE tournament = 'UEFA Nations League' AND (home_team = 'Spain' AND home_score > away_score OR away_team = 'Spain' AND away_score > home_score),,1
+football,,0,q35,T2,google,gemini-3.5-flash-lite,agent,1,correct,729,98,0,0,1.02,SELECT count(*) FROM shootouts WHERE (home_team = 'England' OR away_team = 'England') AND winner != 'England',,1
+football,,0,q36,T3,google,gemini-3.5-flash-lite,agent,1,correct,662,96,1,1,1.06,SELECT count(*) FROM goalscorers AS T1 INNER JOIN results AS T2 ON T1.date = T2.date AND T1.home_team = T2.home_team AND T1.away_team = T2.away_team WHERE T1.team = 'Brazil' AND T2.tournament = 'FIFA World Cup',,1
+football,,0,q37,T3,google,gemini-3.5-flash-lite,agent,1,correct,1143,348,1,1,1.89,SELECT scorer FROM goalscorers JOIN results ON goalscorers.date = results.date AND goalscorers.home_team = results.home_team AND goalscorers.away_team = results.away_team WHERE results.tournament = 'FIFA World Cup' AND goalscorers.team = 'Germany' GROUP BY scorer ORDER BY COUNT(*) DESC LIMIT 1,,2
+football,,0,q38,T3,google,gemini-3.5-flash-lite,agent,1,correct,650,86,1,1,1.11,SELECT count(*) FROM shootouts AS T1 INNER JOIN results AS T2 ON T1.date = T2.date AND T1.home_team = T2.home_team AND T1.away_team = T2.away_team WHERE T2.tournament = 'FIFA World Cup',,1
+football,,0,q39,T3,google,gemini-3.5-flash-lite,agent,1,correct,738,176,1,1,1.14,"SELECT g.scorer
+FROM goalscorers g
+JOIN results r ON g.date = r.date AND g.home_team = r.home_team AND g.away_team = r.away_team
+WHERE r.tournament = 'Copa América' AND g.own_goal != 'TRUE'
+GROUP BY g.scorer
+ORDER BY COUNT(*) DESC
+LIMIT 1",,1
+football,,0,q40,T3,google,gemini-3.5-flash-lite,agent,0,no_sql,643,24,0,1,1.39,,,1
+football,,0,q41,T3,google,gemini-3.5-flash-lite,agent,1,correct,768,320,1,1,1.69,"SELECT r.tournament 
+FROM goalscorers g 
+JOIN results r ON g.date = r.date AND g.home_team = r.home_team AND g.away_team = r.away_team 
+WHERE g.own_goal IN ('TRUE', '1', 't', 'True') 
+GROUP BY r.tournament 
+ORDER BY COUNT(*) DESC 
+LIMIT 1",,1
+football,,0,q42,T3,google,gemini-3.5-flash-lite,agent,1,correct,684,316,1,1,1.43,"SELECT count(*) FROM (
+  SELECT g.date, g.home_team, g.away_team, g.scorer
+  FROM goalscorers g
+  JOIN results r ON g.date = r.date AND g.home_team = r.home_team AND g.away_team = r.away_team
+  WHERE r.tournament = 'FIFA World Cup'
+    AND (g.own_goal = 'FALSE' OR g.own_goal = '0' OR g.own_goal IS NULL or g.own_goal != 'TRUE')
+  GROUP BY g.date, g.home_team, g.away_team, g.scorer
+  HAVING count(*) >= 3
+)",,1
+football,,0,q43,T3,google,gemini-3.5-flash-lite,agent,1,correct,1094,220,1,1,1.99,SELECT count(*) FROM goalscorers AS g JOIN results AS r ON g.date = r.date AND g.home_team = r.home_team AND g.away_team = r.away_team WHERE r.tournament = 'UEFA Euro' AND g.minute >= 90,,2
+football,,0,q44,T3,google,gemini-3.5-flash-lite,agent,1,correct,733,250,1,1,1.28,SELECT count(*) FROM goalscorers AS T1 INNER JOIN results AS T2 ON T1.date = T2.date AND T1.home_team = T2.home_team AND T1.away_team = T2.away_team WHERE T1.scorer = 'Lionel Messi' AND T2.tournament = 'Copa América',,1
+football,,0,q45,T3,google,gemini-3.5-flash-lite,agent,1,correct,301,77,1,1,0.61,SELECT count(*) FROM shootouts AS T1 INNER JOIN results AS T2 ON T1.date = T2.date AND T1.home_team = T2.home_team AND T1.away_team = T2.away_team WHERE T1.winner = 'Italy' AND T2.tournament = 'UEFA Euro',,0
+football,,0,q46,T4,google,gemini-3.5-flash-lite,agent,1,correct,670,167,1,0,1.1,"SELECT team FROM (
+  SELECT home_team AS team FROM results WHERE tournament = 'FIFA World Cup' AND home_score > away_score
+  UNION ALL
+  SELECT away_team AS team FROM results WHERE tournament = 'FIFA World Cup' AND away_score > home_score
+  UNION ALL
+  SELECT winner AS team FROM shootouts JOIN results ON shootouts.date = results.date AND shootouts.home_team = results.home_team AND shootouts.away_team = results.away_team WHERE tournament = 'FIFA World Cup' AND home_score = away_score
+) GROUP BY team ORDER BY count(*) DESC LIMIT 1",,1
+football,,0,q47,T4,google,gemini-3.5-flash-lite,agent,1,correct,707,173,0,0,1.03,"SELECT 
+  (SELECT COUNT(*) FROM results WHERE (home_team = 'Brazil' AND home_score > away_score) OR (away_team = 'Brazil' AND away_score > home_score)) * 100.0 / 
+  (SELECT COUNT(*) FROM results WHERE home_team = 'Brazil' OR away_team = 'Brazil') AS percentage",,1
+football,,0,q48,T4,google,gemini-3.5-flash-lite,agent,1,correct,650,81,0,0,1.05,"SELECT SUBSTR(date, 1, 4) FROM results GROUP BY SUBSTR(date, 1, 4) ORDER BY COUNT(*) DESC LIMIT 1",,1
+football,,0,q49,T4,google,gemini-3.5-flash-lite,agent,1,correct,680,67,0,0,0.96,SELECT team FROM goalscorers WHERE date LIKE '2018%' GROUP BY team ORDER BY COUNT(*) DESC LIMIT 1,,1
+football,,0,q50,T4,google,gemini-3.5-flash-lite,agent,1,correct,716,162,0,0,1.14,SELECT count(*) FROM results WHERE (home_team = 'England' AND home_score - away_score >= 3) OR (away_team = 'England' AND away_score - home_score >= 3),,1
+football,,0,q51,T4,google,gemini-3.5-flash-lite,agent,1,correct,1495,399,0,0,2.11,SELECT MAX(ABS(home_score - away_score)) FROM results WHERE tournament = 'FIFA World Cup',,2
+football,,0,q52,T4,google,gemini-3.5-flash-lite,agent,1,correct,660,105,0,0,0.92,SELECT COUNT(*) FROM results WHERE ((home_team = 'Brazil' AND away_team = 'Argentina') OR (home_team = 'Argentina' AND away_team = 'Brazil')) AND home_score = away_score,,1
+football,,0,q53,T4,google,gemini-3.5-flash-lite,agent,1,correct,670,114,0,0,1.05,SELECT country FROM results WHERE tournament = 'FIFA World Cup' GROUP BY country ORDER BY count(*) DESC LIMIT 1,,1
+football,,0,q54,T4,google,gemini-3.5-flash-lite,agent,1,correct,644,49,0,0,0.93,SELECT count(*) FROM results WHERE neutral = 'TRUE' AND home_score > away_score,,1
+football,,0,q55,T4,google,gemini-3.5-flash-lite,agent,1,correct,797,308,0,0,1.3,"SELECT 
+  SUM(CASE WHEN (home_team = 'Japan' AND home_score > away_score) OR (away_team = 'Japan' AND away_score > home_score) THEN 1 ELSE 0 END) AS wins,
+  SUM(CASE WHEN home_score = away_score THEN 1 ELSE 0 END) AS draws,
+  SUM(CASE WHEN (home_team = 'Japan' AND home_score < away_score) OR (away_team = 'Japan' AND away_score < home_score) THEN 1 ELSE 0 END) AS losses
+FROM results
+WHERE home_team = 'Japan' OR away_team = 'Japan'",,1
+enterprise,,0,e01,E1,anthropic,claude-haiku-4-5-20251001,agent,1,correct,1728,648,0,0,7.65,"SELECT COUNT(*) FROM customers WHERE cust_status IN ('Active', 'ACTV', 'actv')",,3
+enterprise,,0,e01,E1,anthropic,claude-sonnet-5-5,agent,1,correct,1515,222,0,0,2.86,"SELECT COUNT(*) FROM customers WHERE UPPER(cust_status) IN ('ACTV','ACTIVE')",,2
+enterprise,,0,e02,E1,anthropic,claude-haiku-4-5-20251001,agent,1,correct,569,225,0,0,2.62,SELECT COUNT(*) FROM customers WHERE cust_status = 'DORM',,1
+enterprise,,0,e02,E1,anthropic,claude-sonnet-5-5,agent,1,correct,937,159,0,0,1.65,SELECT COUNT(*) FROM customers WHERE cust_status = 'DORM',,1
+enterprise,,0,e03,E1,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,261,175,0,0,1.66,"SELECT COUNT(*) as customer_count
+FROM customers
+WHERE region_cd = 'SE'",,0
+enterprise,,0,e03,E1,anthropic,claude-sonnet-5-5,agent,1,correct,942,123,0,0,2.16,SELECT COUNT(*) FROM customers WHERE region_cd = 'R-SE',,1
+enterprise,,0,e04,E1,anthropic,claude-haiku-4-5-20251001,agent,1,correct,1486,1000,0,0,10.17,"SELECT COUNT(*) 
+FROM customers 
+WHERE segment_cd = 'SMB' 
+  AND cust_status IN ('ACTV', 'Active', 'actv')",,3
+enterprise,,0,e04,E1,anthropic,claude-sonnet-5-5,agent,1,correct,1109,297,0,0,2.85,"SELECT COUNT(DISTINCT cust_id) FROM customers WHERE segment_cd = 'SMB' AND UPPER(cust_status) IN ('ACTV','ACTIVE')",,1
+enterprise,,0,e05,E1,anthropic,claude-haiku-4-5-20251001,agent,1,correct,912,523,0,0,5.45,SELECT COUNT(*) FROM customers WHERE segment_cd = 'PRV',,2
+enterprise,,0,e05,E1,anthropic,claude-sonnet-5-5,agent,1,correct,1109,435,0,0,4.41,SELECT COUNT(*) FROM customers WHERE segment_cd = 'PRV',,1
+enterprise,,0,e06,E1,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,262,302,0,0,2.81,"SELECT COUNT(*) as platinum_credit_card_accounts_open
+FROM accounts
+WHERE product_cd = 'Platinum Credit Card'
+AND active_flag = 'Y'",,0
+enterprise,,0,e06,E1,anthropic,claude-sonnet-5-5,agent,1,correct,1064,130,0,0,2.4,SELECT COUNT(*) FROM accounts WHERE product_cd = 'CC-PLAT' AND active_flag = 'Y',,1
+enterprise,,0,e07,E1,anthropic,claude-haiku-4-5-20251001,agent,1,correct,582,310,0,0,3.37,"SELECT COUNT(*) as total_personal_loan_accounts
+FROM accounts
+WHERE product_cd LIKE 'PL-%'",,1
+enterprise,,0,e07,E1,anthropic,claude-sonnet-5-5,agent,1,correct,963,151,0,0,2.39,"SELECT COUNT(*) FROM accounts WHERE product_cd IN ('PL-36', 'PL-60')",,1
+enterprise,,0,e08,E1,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,267,431,0,0,3.88,"SELECT COUNT(*) FROM accounts 
+WHERE product_cd = '36M Personal Loan' 
+AND strftime('%Y', open_dt) = '2024'",,0
+enterprise,,0,e08,E1,anthropic,claude-sonnet-5-5,agent,1,correct,1097,144,0,0,2.33,SELECT COUNT(*) FROM accounts WHERE product_cd = 'PL-36' AND open_dt >= '2024-01-01' AND open_dt < '2025-01-01',,1
+enterprise,,0,e09,E1,anthropic,claude-haiku-4-5-20251001,agent,1,correct,993,442,0,0,4.7,SELECT COUNT(*) FROM customers WHERE onboard_dt LIKE '%2023%',,2
+enterprise,,0,e09,E1,anthropic,claude-sonnet-5-5,agent,1,correct,1892,293,0,0,3.06,"SELECT COUNT(*) FROM customers WHERE substr(onboard_dt, 7, 4) = '2023'",,2
+enterprise,,0,e10,E1,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,263,205,0,0,1.87,"SELECT COUNT(*) as payment_count
+FROM payments
+WHERE pmt_dt LIKE '2025-03%'",,0
+enterprise,,0,e10,E1,anthropic,claude-sonnet-5-5,agent,1,correct,1117,119,0,0,1.72,SELECT COUNT(*) FROM payments WHERE pmt_dt >= '20250301' AND pmt_dt < '20250401',,1
+enterprise,,0,e11,E1,anthropic,claude-haiku-4-5-20251001,agent,1,correct,1095,277,0,0,3.55,SELECT COUNT(*) FROM payments WHERE late_ind = '1',,2
+enterprise,,0,e11,E1,anthropic,claude-sonnet-5-5,agent,1,correct,905,95,0,0,1.76,SELECT COUNT(*) FROM payments WHERE late_ind = '1',,1
+enterprise,,0,e12,E1,anthropic,claude-haiku-4-5-20251001,agent,1,correct,933,730,0,0,7.33,SELECT COUNT(*) as payments_over_phone FROM payments WHERE channel_cd = 'IVR',,2
+enterprise,,0,e12,E1,anthropic,claude-sonnet-5-5,agent,1,correct,934,162,0,0,1.86,SELECT COUNT(*) FROM payments WHERE channel_cd = 'IVR',,1
+enterprise,,0,e13,E1,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,265,524,0,0,5.06,"SELECT COUNT(*) as payment_count
+FROM payments
+WHERE strftime('%Y', pmt_dt) = '2025'
+AND channel_cd = 'branch'",,0
+enterprise,,0,e13,E1,anthropic,claude-sonnet-5-5,agent,1,correct,1012,326,0,0,2.88,SELECT COUNT(*) FROM payments WHERE channel_cd = 'BRCH' AND pmt_dt >= '20250101' AND pmt_dt <= '20251231',,1
+enterprise,,0,e14,E1,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,264,384,0,0,3.07,"SELECT SUM(amount) as total_online_payments_2024
+FROM payments
+WHERE channel_cd = 'online' 
+  AND strftime('%Y', pmt_dt) = '2024'",,0
+enterprise,,0,e14,E1,anthropic,claude-sonnet-5-5,agent,1,correct,1060,274,0,0,3.92,SELECT SUM(amount) FROM payments WHERE channel_cd = 'WEB' AND pmt_dt >= '20240101' AND pmt_dt <= '20241231',,1
+enterprise,,0,e15,E1,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,263,390,0,0,3.38,"SELECT SUM(credit_limit) as total_credit_limit
+FROM accounts
+WHERE product_cd = 'Platinum' AND active_flag = 'Y'",,0
+enterprise,,0,e15,E1,anthropic,claude-sonnet-5-5,agent,1,correct,1130,143,0,0,1.87,SELECT SUM(credit_limit) FROM accounts WHERE product_cd = 'CC-PLAT' AND active_flag = 'Y',,1
+enterprise,,0,e16,E1,anthropic,claude-haiku-4-5-20251001,agent,1,correct,1345,739,0,0,7.98,"SELECT COUNT(*) as closed_auto_loan_accounts
+FROM accounts
+WHERE product_cd = 'AUTO-48' AND active_flag = 'N'",,3
+enterprise,,0,e16,E1,anthropic,claude-sonnet-5-5,agent,1,correct,1058,122,0,0,1.57,SELECT COUNT(*) FROM accounts WHERE product_cd = 'AUTO-48' AND active_flag = 'N',,1
+enterprise,,0,e17,E1,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,261,169,0,0,1.64,SELECT COUNT(*) as count FROM customers WHERE risk_band = 'C',,0
+enterprise,,0,e17,E1,anthropic,claude-sonnet-5-5,agent,1,correct,948,153,0,0,3.12,SELECT COUNT(*) FROM customers WHERE risk_band LIKE 'C%',,1
+enterprise,,0,e18,E1,anthropic,claude-haiku-4-5-20251001,agent,1,correct,1376,1253,0,0,11.63,"SELECT COUNT(*) FROM customers 
+WHERE cust_status = 'PEND' AND region_cd = 'R-MW'",,3
+enterprise,,0,e18,E1,anthropic,claude-sonnet-5-5,agent,1,correct,1969,344,0,0,3.54,SELECT COUNT(*) FROM customers WHERE cust_status = 'PEND' AND region_cd = 'R-MW',,2
+enterprise,,0,e19,E1,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,270,435,0,0,3.41,SELECT COUNT(*) FROM payments WHERE channel_cd = 'DD' AND pmt_dt >= '2025-01-01' AND pmt_dt < '2025-04-01',,0
+enterprise,,0,e19,E1,anthropic,claude-sonnet-5-5,agent,1,correct,1026,321,0,0,2.71,SELECT COUNT(*) FROM payments WHERE channel_cd = 'ACH' AND pmt_dt >= '20250101' AND pmt_dt <= '20250331',,1
+enterprise,,0,e20,E1,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,260,244,0,0,2.27,"SELECT region_cd, COUNT(*) as active_customer_count
+FROM customers
+WHERE cust_status = 'active'
+GROUP BY region_cd
+ORDER BY active_customer_count DESC
+LIMIT 1",,0
+enterprise,,0,e20,E1,anthropic,claude-sonnet-5-5,agent,1,correct,1548,393,0,0,4.58,"SELECT region_cd, COUNT(*) AS active_customers
+FROM customers
+WHERE LOWER(cust_status) IN ('actv', 'active')
+GROUP BY region_cd
+ORDER BY active_customers DESC
+LIMIT 1",,2
+enterprise,,0,e21,E2,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,265,599,1,1,5.14,"SELECT COUNT(*) as open_helocs
+FROM accounts a
+INNER JOIN customers c ON a.cust_id = c.cust_id
+WHERE a.product_cd = 'HELOC'
+  AND a.active_flag = 'Y'
+  AND c.region_cd = 'Northeast'",,0
+enterprise,,0,e21,E2,anthropic,claude-sonnet-5-5,agent,1,correct,1272,368,1,1,4.63,SELECT COUNT(*) FROM accounts a JOIN customers c ON a.cust_id = c.cust_id WHERE a.product_cd = 'HELOC' AND a.active_flag = 'Y' AND c.region_cd = 'R-NE',,1
+enterprise,,0,e22,E2,anthropic,claude-haiku-4-5-20251001,agent,1,correct,264,382,1,1,3.19,"SELECT b.branch_nm
+FROM branches b 
+LEFT JOIN customers c ON b.branch_id = c.branch_id 
+GROUP BY b.branch_id, b.branch_nm 
+ORDER BY COUNT(c.cust_id) DESC 
+LIMIT 1",,0
+enterprise,,0,e22,E2,anthropic,claude-sonnet-5-5,agent,1,correct,429,150,1,1,1.23,"SELECT b.branch_nm
+FROM branches b
+JOIN customers c ON c.branch_id = b.branch_id
+GROUP BY b.branch_id, b.branch_nm
+ORDER BY COUNT(*) DESC
+LIMIT 1",,0
+enterprise,,0,e23,E2,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,265,402,2,2,3.23,"SELECT COUNT(*) as late_payment_count
+FROM payments p
+JOIN accounts a ON p.acct_id = a.acct_id
+JOIN customers c ON a.cust_id = c.cust_id
+WHERE c.region_cd = 'Southeast'
+AND p.late_ind = 'Y'
+AND SUBSTR(p.pmt_dt, 1, 4) = '2024'",,0
+enterprise,,0,e23,E2,anthropic,claude-sonnet-5-5,agent,1,correct,1255,499,2,2,3.85,"SELECT COUNT(*) AS late_payments
+FROM payments p
+JOIN accounts a ON p.acct_id = a.acct_id
+JOIN customers c ON a.cust_id = c.cust_id
+WHERE c.region_cd = 'R-SE'
+  AND p.late_ind = '1'
+  AND p.pmt_dt >= '20240101' AND p.pmt_dt <= '20241231'",,1
+enterprise,,0,e24,E2,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,262,445,0,1,3.86,"SELECT COUNT(DISTINCT c.cust_id)
+FROM customers c
+WHERE c.cust_status = 'active'
+AND c.cust_id IN (
+  SELECT cust_id
+  FROM accounts
+  GROUP BY cust_id
+  HAVING COUNT(*) > 1
+)",,0
+enterprise,,0,e24,E2,anthropic,claude-sonnet-5-5,agent,1,correct,1053,475,1,1,3.45,"SELECT COUNT(*) FROM (
+  SELECT c.cust_id
+  FROM customers c
+  JOIN accounts a ON a.cust_id = c.cust_id
+  WHERE UPPER(TRIM(c.cust_status)) IN ('ACTV','ACTIVE')
+  GROUP BY c.cust_id
+  HAVING COUNT(DISTINCT a.acct_id) > 1
+)",,1
+enterprise,,0,e25,E2,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,265,390,0,0,3.28,"SELECT 
+  COUNT(DISTINCT cust_id) as num_customers
+FROM (
+  SELECT DISTINCT cust_id FROM accounts WHERE product_cd = 'CC'
+  INTERSECT
+  SELECT DISTINCT cust_id FROM accounts WHERE product_cd = 'PL'
+)",,0
+enterprise,,0,e25,E2,anthropic,claude-sonnet-5-5,agent,1,correct,1066,301,0,0,2.48,"SELECT COUNT(*) FROM (
+  SELECT cust_id
+  FROM accounts
+  GROUP BY cust_id
+  HAVING SUM(product_cd LIKE 'CC-%') > 0
+     AND SUM(product_cd LIKE 'PL-%') > 0
+)",,1
+enterprise,,0,e26,E2,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,267,825,2,2,6.25,"SELECT SUM(p.amount) as total_amount
+FROM payments p
+JOIN accounts a ON p.acct_id = a.acct_id
+JOIN customers c ON a.cust_id = c.cust_id
+WHERE c.segment_cd = 'PRIVATE'
+AND p.channel_cd = 'DIRECT_DEBIT'",,0
+enterprise,,0,e26,E2,anthropic,claude-sonnet-5-5,agent,1,correct,1053,313,2,2,2.85,"SELECT SUM(p.amount) AS total_amount
+FROM payments p
+JOIN accounts a ON p.acct_id = a.acct_id
+JOIN customers c ON a.cust_id = c.cust_id
+WHERE p.channel_cd = 'ACH' AND c.segment_cd = 'PRV'",,1
+enterprise,,0,e27,E2,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,267,374,1,1,3.25,"SELECT COUNT(c.cust_id) as dormant_customers
+FROM branches b
+JOIN customers c ON b.branch_id = c.branch_id
+WHERE b.branch_nm = 'Atlanta Peachtree' AND c.cust_status = 'Dormant'",,0
+enterprise,,0,e27,E2,anthropic,claude-sonnet-5-5,agent,1,correct,1622,203,0,1,2.88,SELECT COUNT(*) FROM customers WHERE branch_id = 1 AND cust_status = 'DORM',,2
+enterprise,,0,e28,E2,anthropic,claude-haiku-4-5-20251001,agent,1,correct,261,318,0,0,2.85,"SELECT COUNT(*) as customers_without_accounts
+FROM customers
+WHERE cust_id NOT IN (SELECT DISTINCT cust_id FROM accounts)",,0
+enterprise,,0,e28,E2,anthropic,claude-sonnet-5-5,agent,1,correct,424,70,0,0,1.06,SELECT COUNT(*) FROM customers c WHERE NOT EXISTS (SELECT 1 FROM accounts a WHERE a.cust_id = c.cust_id),,0
+enterprise,,0,e29,E2,anthropic,claude-haiku-4-5-20251001,agent,1,correct,264,353,0,0,3.0,"SELECT product_cd, SUM(balance) as total_balance
+FROM accounts
+WHERE active_flag = 'Y'
+GROUP BY product_cd
+ORDER BY total_balance DESC
+LIMIT 1",,0
+enterprise,,0,e29,E2,anthropic,claude-sonnet-5-5,agent,1,correct,961,244,0,0,2.26,"SELECT product_cd, SUM(balance) AS total_balance
+FROM accounts
+WHERE active_flag = 'Y'
+GROUP BY product_cd
+ORDER BY total_balance DESC
+LIMIT 1",,1
+enterprise,,0,e30,E2,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,1829,2400,1,1,21.2,"SELECT COUNT(*) as late_phone_payments_platinum_cards
+FROM payments p
+JOIN accounts a ON p.acct_id = a.acct_id
+WHERE a.product_cd = 'CC-PLAT'
+AND p.channel_cd = 'BRCH'
+AND p.late_ind = '1'",,4
+enterprise,,0,e30,E2,anthropic,claude-sonnet-5-5,agent,1,correct,1149,347,1,1,3.4,"SELECT COUNT(*)
+FROM payments p
+JOIN accounts a ON p.acct_id = a.acct_id
+WHERE p.channel_cd = 'IVR'
+  AND p.late_ind = '1'
+  AND a.product_cd = 'CC-PLAT'",,1
+enterprise,,0,e01,E1,google,gemini-3.5-flash-lite,agent,1,correct,533,39,0,0,0.92,"SELECT count(*) FROM customers WHERE cust_status IN ('Active', 'ACTV', 'actv')",,1
+enterprise,,0,e02,E1,google,gemini-3.5-flash-lite,agent,1,correct,529,32,0,0,1.13,SELECT count(*) FROM customers WHERE cust_status = 'DORM',,1
+enterprise,,0,e03,E1,google,gemini-3.5-flash-lite,agent,1,correct,571,40,0,0,0.9,SELECT count(*) FROM customers WHERE region_cd = 'R-SE',,1
+enterprise,,0,e04,E1,google,gemini-3.5-flash-lite,agent,0,wrong_result,529,43,0,0,0.79,SELECT count(cust_id) FROM customers WHERE cust_status = 'ACTIVE' AND segment_cd = 'SMB',,1
+enterprise,,0,e05,E1,google,gemini-3.5-flash-lite,agent,1,correct,550,39,0,0,0.83,SELECT count(*) FROM customers WHERE segment_cd = 'PRV',,1
+enterprise,,0,e06,E1,google,gemini-3.5-flash-lite,agent,1,correct,547,41,0,0,0.93,SELECT count(*) FROM accounts WHERE product_cd = 'CC-PLAT' AND active_flag = 'Y',,1
+enterprise,,0,e07,E1,google,gemini-3.5-flash-lite,agent,1,correct,547,32,0,0,0.95,SELECT count(*) FROM accounts WHERE product_cd LIKE 'PL-%',,1
+enterprise,,0,e08,E1,google,gemini-3.5-flash-lite,agent,1,correct,605,63,0,0,0.87,SELECT COUNT(*) FROM accounts WHERE product_cd = 'PL-36' AND open_dt LIKE '2024%',,1
+enterprise,,0,e09,E1,google,gemini-3.5-flash-lite,agent,0,wrong_result,252,31,0,0,0.39,"SELECT count(cust_id) FROM customers WHERE strftime('%Y', onboard_dt) = '2023'",,0
+enterprise,,0,e10,E1,google,gemini-3.5-flash-lite,agent,0,wrong_result,252,25,0,0,0.47,SELECT count(*) FROM payments WHERE pmt_dt LIKE '2025-03%',,0
+enterprise,,0,e11,E1,google,gemini-3.5-flash-lite,agent,0,wrong_result,245,18,0,0,0.38,SELECT count(*) FROM payments WHERE late_ind = 'Y',,0
+enterprise,,0,e12,E1,google,gemini-3.5-flash-lite,agent,1,correct,560,39,0,0,0.87,SELECT count(*) FROM payments WHERE channel_cd = 'IVR',,1
+enterprise,,0,e13,E1,google,gemini-3.5-flash-lite,agent,1,correct,1103,56,0,0,1.26,SELECT count(*) FROM payments WHERE channel_cd = 'BRCH' AND pmt_dt LIKE '2025%',,2
+enterprise,,0,e14,E1,google,gemini-3.5-flash-lite,agent,1,correct,1122,84,0,0,1.29,SELECT SUM(amount) FROM payments WHERE channel_cd = 'WEB' AND (pmt_dt LIKE '2024%' OR pmt_dt LIKE '%2024%'),,2
+enterprise,,0,e15,E1,google,gemini-3.5-flash-lite,agent,1,correct,549,45,0,0,0.83,SELECT sum(credit_limit) FROM accounts WHERE active_flag = 'Y' AND product_cd = 'CC-PLAT',,1
+enterprise,,0,e16,E1,google,gemini-3.5-flash-lite,agent,1,correct,668,57,0,0,0.84,SELECT count(*) FROM accounts WHERE product_cd = 'AUTO-48' AND active_flag = 'N',,1
+enterprise,,0,e17,E1,google,gemini-3.5-flash-lite,agent,0,wrong_result,248,18,0,0,0.48,SELECT count(*) FROM customers WHERE risk_band = 'C',,0
+enterprise,,0,e18,E1,google,gemini-3.5-flash-lite,agent,0,wrong_result,535,40,0,0,0.86,SELECT count(*) FROM customers WHERE cust_status = 'PEND' AND region_cd = 'Midwest',,1
+enterprise,,0,e19,E1,google,gemini-3.5-flash-lite,agent,0,wrong_result,549,67,0,0,0.83,SELECT count(*) FROM payments WHERE channel_cd = 'ACH' AND pmt_dt >= '2025-01-01' AND pmt_dt <= '2025-03-31',,1
+enterprise,,0,e20,E1,google,gemini-3.5-flash-lite,agent,1,correct,878,97,0,0,1.51,"SELECT region_cd 
+FROM customers 
+WHERE cust_status IN ('Active', 'ACTV', 'actv') 
+GROUP BY region_cd 
+ORDER BY COUNT(*) DESC 
+LIMIT 1",,2
+enterprise,,0,e21,E2,google,gemini-3.5-flash-lite,agent,0,wrong_result,252,69,1,1,0.49,"SELECT count(*) 
+FROM accounts a 
+JOIN customers c ON a.cust_id = c.cust_id 
+WHERE a.product_cd = 'HOMEQ' 
+  AND a.active_flag = 'Y' 
+  AND c.region_cd = 'NE'",,0
+enterprise,,0,e22,E2,google,gemini-3.5-flash-lite,agent,1,correct,592,131,1,1,0.95,"SELECT b.branch_nm
+FROM branches b
+JOIN customers c ON b.branch_id = c.branch_id
+GROUP BY b.branch_id, b.branch_nm
+ORDER BY COUNT(c.cust_id) DESC
+LIMIT 1",,1
+enterprise,,0,e23,E2,google,gemini-3.5-flash-lite,agent,1,correct,1323,354,3,2,2.11,SELECT count(*) FROM payments p JOIN accounts a ON p.acct_id = a.acct_id JOIN customers c ON a.cust_id = c.cust_id JOIN branches b ON c.branch_id = b.branch_id WHERE b.region_cd = 'R-SE' AND p.late_ind = '1' AND p.pmt_dt LIKE '2024%',,2
+enterprise,,0,e24,E2,google,gemini-3.5-flash-lite,agent,0,sql_error,1697,164,1,1,1.95,"SELECT COUNT(*) FROM (
+  SELECT cust_id 
+  FROM accounts a
+  JOIN customers c ON a.cust_id = c.cust_id
+  WHERE (c.cust_status = 'Active' OR c.cust_status = 'ACTV' OR c.cust_status = 'actv')
+    AND a.active_flag = 'Y'
+  GROUP BY c.cust_id
+  HAVING COUNT(a.acct_id) > 1
+)",ambiguous column name: cust_id,3
+enterprise,,0,e25,E2,google,gemini-3.5-flash-lite,agent,0,nonexistent_table_or_column,590,124,1,0,0.99,"SELECT count(DISTINCT c1.cust_id) 
+FROM accounts a1 
+JOIN accounts a2 ON a1.cust_id = a2.cust_id 
+WHERE (a1.product_cd = 'CC-PLAT' OR a1.product_cd = 'CC-STD') 
+  AND (a2.product_cd = 'PL-36' OR a2.product_cd = 'PL-60')",no such column: c1.cust_id,1
+enterprise,,0,e26,E2,google,gemini-3.5-flash-lite,agent,0,wrong_result,253,72,2,2,0.5,"SELECT SUM(p.amount) 
+FROM payments p
+JOIN accounts a ON p.acct_id = a.acct_id
+JOIN customers c ON a.cust_id = c.cust_id
+WHERE c.segment_cd = 'PB' AND p.channel_cd = 'D'",,0
+enterprise,,0,e27,E2,google,gemini-3.5-flash-lite,agent,0,wrong_result,932,75,1,1,1.79,SELECT count(*) FROM customers c JOIN branches b ON c.branch_id = b.branch_id WHERE b.branch_nm = 'ATL Peachtree' AND c.cust_status = 'Dormant',,2
+enterprise,,0,e28,E2,google,gemini-3.5-flash-lite,agent,1,correct,248,24,0,0,0.43,SELECT count(*) FROM customers WHERE cust_id NOT IN (SELECT cust_id FROM accounts),,0
+enterprise,,0,e29,E2,google,gemini-3.5-flash-lite,agent,1,correct,251,35,0,0,0.38,SELECT product_cd FROM accounts WHERE active_flag = 'Y' GROUP BY product_cd ORDER BY SUM(balance) DESC LIMIT 1,,0
+enterprise,,0,e30,E2,google,gemini-3.5-flash-lite,agent,0,wrong_result,535,82,1,1,1.52,"SELECT count(*) 
+FROM payments p
+JOIN accounts a ON p.acct_id = a.acct_id
+WHERE p.late_ind = 'Y' 
+  AND p.channel_cd = 'IVR' 
+  AND a.product_cd = 'PLAT'",,1
+insurance,,0,i01,I1,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,569,332,0,0,3.73,"SELECT COUNT(*) as policies_in_force 
+FROM policies 
+WHERE pol_status IN ('In Force', 'inforce')",,1
+insurance,,0,i01,I1,anthropic,claude-sonnet-5-5,agent,1,correct,953,202,0,0,3.02,"SELECT COUNT(*) FROM policies WHERE pol_status IN ('INF', 'In Force', 'inforce')",,1
+insurance,,0,i02,I1,anthropic,claude-haiku-4-5-20251001,agent,1,correct,264,363,0,0,3.21,SELECT COUNT(*) as homeowners_policy_count FROM policies WHERE lob_cd = 'HO',,0
+insurance,,0,i02,I1,anthropic,claude-sonnet-5-5,agent,0,wrong_result,1930,669,0,0,6.67,"SELECT COUNT(*) FROM policies WHERE lob_cd = 'HO' AND pol_status IN ('INF', 'In Force', 'inforce')",,2
+insurance,,0,i03,I1,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,263,344,0,0,2.95,"SELECT COUNT(*) as cancelled_personal_auto_policies
+FROM policies
+WHERE lob_cd = 'PA' AND pol_status = 'Cancelled'",,0
+insurance,,0,i03,I1,anthropic,claude-sonnet-5-5,agent,1,correct,2061,314,0,0,3.53,SELECT COUNT(*) FROM policies WHERE lob_cd = 'PA' AND pol_status = 'CNX',,2
+insurance,,0,i04,I1,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,262,190,0,0,1.81,SELECT COUNT(*) FROM policies WHERE pol_status = 'Lapsed',,0
+insurance,,0,i04,I1,anthropic,claude-sonnet-5-5,agent,1,correct,953,91,0,0,1.71,SELECT COUNT(*) FROM policies WHERE pol_status = 'LAP',,1
+insurance,,0,i05,I1,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,264,464,0,0,4.15,"SELECT COUNT(*) as water_damage_claims
+FROM claims
+WHERE cause_cd = 'W'",,0
+insurance,,0,i05,I1,anthropic,claude-sonnet-5-5,agent,1,correct,986,105,0,0,2.4,SELECT COUNT(*) FROM claims WHERE cause_cd = 'WTR',,1
+insurance,,0,i06,I1,anthropic,claude-haiku-4-5-20251001,agent,1,correct,3385,1263,0,0,12.01,"SELECT COUNT(*) FROM claims WHERE cause_cd = 'HAIL' AND strftime('%Y', rpt_dt) = '2024'",,4
+insurance,,0,i06,I1,anthropic,claude-sonnet-5-5,agent,1,correct,1987,309,0,0,2.97,SELECT COUNT(*) FROM claims WHERE cause_cd='HAIL' AND rpt_dt >= '2024-01-01' AND rpt_dt < '2025-01-01',,2
+insurance,,0,i07,I1,anthropic,claude-haiku-4-5-20251001,agent,1,correct,1369,682,0,0,7.87,"SELECT COUNT(*) as open_claims_count
+FROM claims
+WHERE clm_status IN ('O', 'OPEN', 'open')",,3
+insurance,,0,i07,I1,anthropic,claude-sonnet-5-5,agent,1,correct,939,179,0,0,2.98,"SELECT COUNT(*) FROM claims WHERE UPPER(TRIM(clm_status)) IN ('O','OPEN')",,1
+insurance,,0,i08,I1,anthropic,claude-haiku-4-5-20251001,agent,1,correct,560,109,0,0,1.7,SELECT COUNT(*) FROM claims WHERE clm_status = 'DEN',,1
+insurance,,0,i08,I1,anthropic,claude-sonnet-5-5,agent,1,correct,939,149,0,0,2.51,SELECT COUNT(*) FROM claims WHERE clm_status = 'DEN',,1
+insurance,,0,i09,I1,anthropic,claude-haiku-4-5-20251001,agent,1,correct,577,225,0,0,2.71,"SELECT COUNT(*) as fraud_claims_count
+FROM claims
+WHERE fraud_ind = 'T'",,1
+insurance,,0,i09,I1,anthropic,claude-sonnet-5-5,agent,1,correct,938,99,0,0,1.71,SELECT COUNT(*) FROM claims WHERE fraud_ind = 'T',,1
+insurance,,0,i10,I1,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,266,348,0,0,3.19,SELECT COUNT(*) as catastrophe_claims FROM claims WHERE cat_cd IS NOT NULL,,0
+insurance,,0,i10,I1,anthropic,claude-sonnet-5-5,agent,1,correct,973,127,0,0,2.08,SELECT COUNT(*) FROM claims WHERE cat_cd IS NOT NULL AND cat_cd <> 'NONE',,1
+insurance,,0,i11,I1,anthropic,claude-haiku-4-5-20251001,agent,1,correct,2644,1546,0,0,14.27,SELECT COUNT(*) as hurricane_claims FROM claims WHERE cat_cd = 'CAT24-HU',,3
+insurance,,0,i11,I1,anthropic,claude-sonnet-5-5,agent,1,correct,1844,331,0,0,3.79,SELECT COUNT(*) FROM claims WHERE cat_cd = 'CAT24-HU',,2
+insurance,,0,i12,I1,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,269,461,0,0,4.11,SELECT SUM(paid_cents) / 100.0 as total_paid_dollars FROM claims WHERE cause_cd = 'FIR',,0
+insurance,,0,i12,I1,anthropic,claude-sonnet-5-5,agent,1,correct,1051,197,0,0,2.84,SELECT SUM(paid_cents) / 100.0 AS total_paid_dollars FROM claims WHERE cause_cd = 'FIRE',,1
+insurance,,0,i13,I1,anthropic,claude-haiku-4-5-20251001,agent,1,correct,1012,593,0,0,6.09,SELECT COUNT(*) FROM claims WHERE loss_dt LIKE '%MAR-2025%',,2
+insurance,,0,i13,I1,anthropic,claude-sonnet-5-5,agent,1,correct,2551,294,0,0,3.28,SELECT COUNT(*) FROM claims WHERE loss_dt LIKE '__-MAR-2025',,2
+insurance,,0,i14,I1,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,265,240,0,0,2.31,SELECT COUNT(*) as policies_in_2023 FROM policies WHERE eff_dt LIKE '2023%',,0
+insurance,,0,i14,I1,anthropic,claude-sonnet-5-5,agent,1,correct,1861,367,0,0,3.96,"SELECT COUNT(*) FROM policies WHERE substr(eff_dt, 7, 2) = '23'",,2
+insurance,,0,i15,I1,anthropic,claude-haiku-4-5-20251001,agent,0,no_sql,272,786,0,0,6.39,,,0
+insurance,,0,i15,I1,anthropic,claude-sonnet-5-5,agent,1,correct,2117,389,0,0,4.8,"SELECT SUM(annual_prem_cents) / 100.0 FROM policies WHERE lob_cd = 'BOP' AND pol_status IN ('INF', 'In Force', 'inforce')",,2
+insurance,,0,i16,I1,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,268,234,0,0,2.23,"SELECT COUNT(*) as gold_tier_policyholders
+FROM holders
+WHERE tier_cd = 'gold'",,0
+insurance,,0,i16,I1,anthropic,claude-sonnet-5-5,agent,1,correct,947,208,0,0,2.04,SELECT COUNT(DISTINCT holder_id) FROM holders WHERE tier_cd = 'GLD',,1
+insurance,,0,i17,I1,anthropic,claude-haiku-4-5-20251001,agent,1,correct,1516,1198,0,0,11.97,"SELECT COUNT(*) as small_business_southeast_count
+FROM holders
+WHERE segment_cd = 'SB' AND (terr_cd = 'SE-01' OR terr_cd = 'SE-02')",,3
+insurance,,0,i17,I1,anthropic,claude-sonnet-5-5,agent,1,correct,1107,132,0,0,1.86,SELECT COUNT(*) FROM holders WHERE segment_cd = 'SB' AND terr_cd LIKE 'SE-%',,1
+insurance,,0,i18,I1,anthropic,claude-haiku-4-5-20251001,agent,1,correct,264,335,0,0,3.08,"SELECT cause_cd, COUNT(*) as claim_count FROM claims GROUP BY cause_cd ORDER BY claim_count DESC LIMIT 1",,0
+insurance,,0,i18,I1,anthropic,claude-sonnet-5-5,agent,1,correct,433,72,0,0,1.18,"SELECT cause_cd, COUNT(*) AS claim_count
+FROM claims
+GROUP BY cause_cd
+ORDER BY claim_count DESC
+LIMIT 1",,0
+insurance,,0,i19,I1,anthropic,claude-haiku-4-5-20251001,agent,1,correct,1038,496,0,0,5.1,"SELECT COUNT(*) as claims_count
+FROM claims
+WHERE rpt_dt >= '2025-01-01' AND rpt_dt < '2025-04-01'",,2
+insurance,,0,i19,I1,anthropic,claude-sonnet-5-5,agent,1,correct,2245,237,0,0,3.25,SELECT COUNT(*) FROM claims WHERE rpt_dt >= '2025-01-01' AND rpt_dt <= '2025-03-31',,2
+insurance,,0,i20,I1,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,263,352,0,0,3.16,"SELECT COUNT(*) as open_theft_claims_count
+FROM claims
+WHERE clm_status = 'O' AND cause_cd = 'THEFT'",,0
+insurance,,0,i20,I1,anthropic,claude-sonnet-5-5,agent,1,correct,2163,243,0,0,3.21,"SELECT COUNT(*) FROM claims WHERE cause_cd = 'THFT' AND UPPER(clm_status) IN ('O','OPEN')",,2
+insurance,,0,i21,I2,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,268,627,1,1,5.08,"SELECT COUNT(*) 
+FROM claims c
+JOIN adjusters a ON c.adj_id = a.adj_id
+WHERE a.team_cd = 'SIU' 
+AND c.clm_status = 'O'",,0
+insurance,,0,i21,I2,anthropic,claude-sonnet-5-5,agent,1,correct,1047,312,1,1,2.83,"SELECT COUNT(*)
+FROM claims c
+JOIN adjusters a ON c.adj_id = a.adj_id
+WHERE a.team_cd = 'SIU'
+  AND UPPER(TRIM(c.clm_status)) IN ('O', 'OPEN')",,1
+insurance,,0,i22,I2,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,271,380,0,1,3.06,"SELECT adj_nm
+FROM adjusters
+WHERE adj_id = (
+  SELECT adj_id
+  FROM claims
+  WHERE clm_status = 'Closed'
+  GROUP BY adj_id
+  ORDER BY COUNT(*) DESC
+  LIMIT 1
+)",,0
+insurance,,0,i22,I2,anthropic,claude-sonnet-5-5,agent,1,correct,971,250,1,1,2.51,"SELECT a.adj_nm
+FROM claims c
+JOIN adjusters a ON a.adj_id = c.adj_id
+WHERE c.clm_status = 'C'
+GROUP BY a.adj_id, a.adj_nm
+ORDER BY COUNT(*) DESC
+LIMIT 1",,1
+insurance,,0,i23,I2,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,267,592,1,1,5.36,"SELECT COUNT(*) as water_damage_condo_claims
+FROM claims c
+JOIN policies p ON c.pol_no = p.pol_no
+WHERE c.cause_cd = 'WATER' AND p.lob_cd = 'CONDO'",,0
+insurance,,0,i23,I2,anthropic,claude-sonnet-5-5,agent,1,correct,1112,198,1,1,2.35,SELECT COUNT(*) FROM claims c JOIN policies p ON c.pol_no = p.pol_no WHERE c.cause_cd = 'WTR' AND p.lob_cd = 'CO',,1
+insurance,,0,i24,I2,anthropic,claude-haiku-4-5-20251001,agent,1,correct,1947,1855,2,2,17.7,"SELECT SUM(c.paid_cents) / 100.0 as total_paid_dollars
+FROM claims c
+JOIN policies p ON c.pol_no = p.pol_no
+JOIN holders h ON p.holder_id = h.holder_id
+WHERE p.lob_cd = 'PA'
+  AND c.cause_cd = 'COLL'
+  AND h.terr_cd LIKE 'SE%'",,4
+insurance,,0,i24,I2,anthropic,claude-sonnet-5-5,agent,1,correct,5944,1329,2,2,11.01,"SELECT SUM(c.paid_cents) / 100.0 AS paid_dollars
+FROM claims c
+JOIN policies p ON p.pol_no = c.pol_no
+JOIN holders h ON h.holder_id = p.holder_id
+WHERE p.lob_cd = 'PA'
+  AND c.cause_cd = 'COLL'
+  AND h.terr_cd LIKE 'SE-%'",,4
+insurance,,0,i25,I2,anthropic,claude-haiku-4-5-20251001,agent,1,correct,2865,1555,2,2,14.43,"SELECT COUNT(DISTINCT h.holder_id)
+FROM holders h
+JOIN policies p ON h.holder_id = p.holder_id
+JOIN claims c ON p.pol_no = c.pol_no
+WHERE h.tier_cd = 'GLD'",,4
+insurance,,0,i25,I2,anthropic,claude-sonnet-5-5,agent,1,correct,957,236,2,2,2.52,"SELECT COUNT(DISTINCT h.holder_id)
+FROM holders h
+JOIN policies p ON p.holder_id = h.holder_id
+JOIN claims c ON c.pol_no = p.pol_no
+WHERE h.tier_cd = 'GLD'",,1
+insurance,,0,i26,I2,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,267,302,0,0,2.8,"SELECT COUNT(*) as in_force_policies_with_no_claims
+FROM policies
+WHERE pol_status = 'in-force'
+  AND pol_no NOT IN (SELECT DISTINCT pol_no FROM claims)",,0
+insurance,,0,i26,I2,anthropic,claude-sonnet-5-5,agent,1,correct,1615,537,0,0,5.26,"SELECT COUNT(DISTINCT p.pol_no)
+FROM policies p
+WHERE p.pol_status IN ('INF','In Force','inforce')
+AND NOT EXISTS (SELECT 1 FROM claims c WHERE c.pol_no = p.pol_no)",,2
+insurance,,0,i27,I2,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,275,727,1,1,6.01,"SELECT AVG(paid_cents) / 100.0 as average_paid_dollars
+FROM claims c
+JOIN policies p ON c.pol_no = p.pol_no
+WHERE c.clm_status = 'Closed'
+  AND c.cause_cd = 'H'
+  AND p.lob_cd = 'HO'",,0
+insurance,,0,i27,I2,anthropic,claude-sonnet-5-5,agent,1,correct,3485,481,1,1,4.89,"SELECT AVG(c.paid_cents) / 100.0
+FROM claims c
+JOIN policies p ON c.pol_no = p.pol_no
+WHERE c.cause_cd = 'HAIL' AND c.clm_status = 'C' AND p.lob_cd = 'HO'",,3
+insurance,,0,i28,I2,anthropic,claude-haiku-4-5-20251001,agent,1,correct,1824,1724,2,2,15.85,"SELECT COUNT(*) as fraud_claims_on_small_business_policies
+FROM claims c
+JOIN policies p ON c.pol_no = p.pol_no
+JOIN holders h ON p.holder_id = h.holder_id
+WHERE h.segment_cd = 'SB' AND c.fraud_ind = 'T'",,4
+insurance,,0,i28,I2,anthropic,claude-sonnet-5-5,agent,1,correct,1039,228,2,2,2.6,"SELECT COUNT(*)
+FROM claims c
+JOIN policies p ON c.pol_no = p.pol_no
+JOIN holders h ON p.holder_id = h.holder_id
+WHERE c.fraud_ind = 'T' AND h.segment_cd = 'SB'",,1
+insurance,,0,i29,I2,anthropic,claude-haiku-4-5-20251001,agent,1,correct,1209,589,1,1,5.69,"SELECT p.lob_cd, SUM(c.paid_cents) as total_paid
+FROM claims c
+JOIN policies p ON c.pol_no = p.pol_no
+GROUP BY p.lob_cd
+ORDER BY total_paid DESC
+LIMIT 1",,2
+insurance,,0,i29,I2,anthropic,claude-sonnet-5-5,agent,1,correct,947,322,1,1,3.01,"SELECT p.lob_cd, SUM(c.paid_cents) AS total_paid_cents
+FROM claims c
+JOIN policies p ON p.pol_no = c.pol_no
+GROUP BY p.lob_cd
+ORDER BY total_paid_cents DESC
+LIMIT 1",,1
+insurance,,0,i30,I2,anthropic,claude-haiku-4-5-20251001,agent,0,wrong_result,270,380,1,1,3.17,"SELECT COUNT(*) as desk_adjuster_closed_claims_2024
+FROM claims c
+JOIN adjusters a ON c.adj_id = a.adj_id
+WHERE strftime('%Y', c.rpt_dt) = '2024'
+  AND a.team_cd = 'D'
+  AND c.clm_status = 'C'",,0
+insurance,,0,i30,I2,anthropic,claude-sonnet-5-5,agent,1,correct,1937,634,1,1,4.97,"SELECT COUNT(*)
+FROM claims c
+JOIN adjusters a ON a.adj_id = c.adj_id
+WHERE a.team_cd = 'DESK'
+  AND c.clm_status = 'C'
+  AND c.rpt_dt >= '2024-01-01' AND c.rpt_dt < '2025-01-01'",,2
+insurance,,0,i01,I1,google,gemini-3.5-flash-lite,agent,1,correct,539,39,0,0,0.99,"SELECT count(*) FROM policies WHERE pol_status IN ('INF', 'inforce', 'In Force')",,1
+insurance,,0,i02,I1,google,gemini-3.5-flash-lite,agent,1,correct,534,31,0,0,0.83,SELECT count(*) FROM policies WHERE lob_cd = 'HO',,1
+insurance,,0,i03,I1,google,gemini-3.5-flash-lite,agent,0,wrong_result,1037,116,0,0,1.42,"SELECT count(*) FROM policies WHERE lob_cd = 'PA' AND pol_status IN ('CNX', 'LAP', 'Cancelled', 'Cancelled/Lapsed', 'cancelled')",,2
+insurance,,0,i04,I1,google,gemini-3.5-flash-lite,agent,1,correct,572,38,0,0,0.81,SELECT COUNT(*) FROM policies WHERE pol_status = 'LAP',,1
+insurance,,0,i05,I1,google,gemini-3.5-flash-lite,agent,1,correct,591,39,0,0,0.96,SELECT count(*) FROM claims WHERE cause_cd = 'WTR',,1
+insurance,,0,i06,I1,google,gemini-3.5-flash-lite,agent,1,correct,605,63,0,0,0.94,SELECT COUNT(*) FROM claims WHERE cause_cd = 'HAIL' AND rpt_dt LIKE '2024%',,1
+insurance,,0,i07,I1,google,gemini-3.5-flash-lite,agent,0,wrong_result,249,19,0,0,0.45,SELECT count(*) FROM claims WHERE clm_status = 'Open',,0
+insurance,,0,i08,I1,google,gemini-3.5-flash-lite,agent,1,correct,562,41,0,0,0.95,SELECT count(*) FROM claims WHERE clm_status = 'DEN',,1
+insurance,,0,i09,I1,google,gemini-3.5-flash-lite,agent,1,correct,546,38,0,0,1.02,SELECT COUNT(*) FROM claims WHERE fraud_ind = 'T',,1
+insurance,,0,i10,I1,google,gemini-3.5-flash-lite,agent,0,wrong_result,543,69,0,0,1.07,SELECT COUNT(*) FROM claims WHERE cat_cd IS NOT NULL AND cat_cd != '',,1
+insurance,,0,i11,I1,google,gemini-3.5-flash-lite,agent,1,correct,579,42,0,0,0.94,SELECT count(*) FROM claims WHERE cat_cd = 'CAT24-HU',,1
+insurance,,0,i12,I1,google,gemini-3.5-flash-lite,agent,1,correct,601,49,0,0,0.82,SELECT SUM(paid_cents) / 100.0 FROM claims WHERE cause_cd = 'FIRE',,1
+insurance,,0,i13,I1,google,gemini-3.5-flash-lite,agent,1,correct,1001,67,0,0,1.22,SELECT count(*) FROM claims WHERE loss_dt LIKE '%-MAR-2025',,2
+insurance,,0,i14,I1,google,gemini-3.5-flash-lite,agent,0,wrong_result,254,27,0,0,0.44,"SELECT count(*) FROM policies WHERE strftime('%Y', eff_dt) = '2023'",,0
+insurance,,0,i15,I1,google,gemini-3.5-flash-lite,agent,1,correct,645,66,0,0,0.87,"SELECT SUM(annual_prem_cents) / 100.0 FROM policies WHERE lob_cd = 'BOP' AND pol_status IN ('INF', 'inforce', 'In Force')",,1
+insurance,,0,i16,I1,google,gemini-3.5-flash-lite,agent,1,correct,560,39,0,0,0.77,SELECT count(*) FROM holders WHERE tier_cd = 'GLD',,1
+insurance,,0,i17,I1,google,gemini-3.5-flash-lite,agent,1,correct,707,115,0,0,1.04,SELECT count(*) FROM holders WHERE segment_cd = 'SB' AND terr_cd LIKE 'SE-%',,1
+insurance,,0,i18,I1,google,gemini-3.5-flash-lite,agent,1,correct,251,25,0,0,0.37,SELECT cause_cd FROM claims GROUP BY cause_cd ORDER BY COUNT(*) DESC LIMIT 1,,0
+insurance,,0,i19,I1,google,gemini-3.5-flash-lite,agent,1,correct,258,46,0,0,0.48,SELECT count(*) FROM claims WHERE rpt_dt >= '2025-01-01' AND rpt_dt <= '2025-03-31',,0
+insurance,,0,i20,I1,google,gemini-3.5-flash-lite,agent,1,correct,622,55,0,0,0.98,"SELECT count(*) FROM claims WHERE cause_cd = 'THFT' AND clm_status IN ('O', 'OPEN', 'open')",,1
+insurance,,0,i21,I2,google,gemini-3.5-flash-lite,agent,0,wrong_result,937,85,1,1,1.69,SELECT count(*) FROM claims AS T1 INNER JOIN adjusters AS T2 ON T1.adj_id = T2.adj_id WHERE T1.clm_status = 'OPEN' AND T2.team_cd = 'SIU',,2
+insurance,,0,i22,I2,google,gemini-3.5-flash-lite,agent,1,correct,1927,202,1,1,2.49,"SELECT a.adj_nm
+FROM claims c
+JOIN adjusters a ON c.adj_id = a.adj_id
+WHERE c.clm_status = 'C'
+GROUP BY a.adj_id, a.adj_nm
+ORDER BY COUNT(*) DESC
+LIMIT 1",,4
+insurance,,0,i23,I2,google,gemini-3.5-flash-lite,agent,1,correct,728,111,1,1,1.0,"SELECT count(*) 
+FROM claims c 
+JOIN policies p ON c.pol_no = p.pol_no 
+WHERE c.cause_cd = 'WTR' AND p.lob_cd = 'CO'",,1
+insurance,,0,i24,I2,google,gemini-3.5-flash-lite,agent,0,wrong_result,1469,191,2,2,1.89,"SELECT SUM(c.paid_cents) / 100.0 
+FROM claims c 
+JOIN policies p ON c.pol_no = p.pol_no 
+JOIN holders h ON p.holder_id = h.holder_id 
+WHERE c.cause_cd = 'COLL' AND p.lob_cd = 'AUTO' AND h.terr_cd LIKE 'SE%'",,3
+insurance,,0,i25,I2,google,gemini-3.5-flash-lite,agent,0,wrong_result,256,79,2,2,0.53,"SELECT count(DISTINCT t1.holder_id) 
+FROM policies AS t1 
+JOIN holders AS t2 ON t1.holder_id = t2.holder_id 
+JOIN claims AS t3 ON t1.pol_no = t3.pol_no 
+WHERE t2.tier_cd = 'Gold'",,0
+insurance,,0,i26,I2,google,gemini-3.5-flash-lite,agent,0,wrong_result,254,34,0,0,0.48,SELECT count(*) FROM policies WHERE pol_status = 'In-Force' AND pol_no NOT IN (SELECT pol_no FROM claims),,0
+insurance,,0,i27,I2,google,gemini-3.5-flash-lite,agent,1,correct,1570,147,1,1,1.58,SELECT avg(paid_cents) / 100.0 FROM claims c JOIN policies p ON c.pol_no = p.pol_no WHERE c.cause_cd = 'HAIL' AND c.clm_status = 'C' AND p.lob_cd = 'HO',,2
+insurance,,0,i28,I2,google,gemini-3.5-flash-lite,agent,0,wrong_result,561,89,2,2,0.96,"SELECT count(*) 
+FROM claims c 
+JOIN policies p ON c.pol_no = p.pol_no 
+JOIN holders h ON p.holder_id = h.holder_id 
+WHERE c.fraud_ind = 'Y' AND h.segment_cd = 'SB'",,1
+insurance,,0,i29,I2,google,gemini-3.5-flash-lite,agent,1,correct,255,65,1,1,0.54,"SELECT t2.lob_cd
+FROM claims AS t1
+JOIN policies AS t2 ON t1.pol_no = t2.pol_no
+GROUP BY t2.lob_cd
+ORDER BY SUM(t1.paid_cents) DESC
+LIMIT 1",,0
+insurance,,0,i30,I2,google,gemini-3.5-flash-lite,agent,1,correct,1012,125,1,1,1.76,"SELECT count(*) FROM claims c JOIN adjusters a ON c.adj_id = a.adj_id WHERE strftime('%Y', c.rpt_dt) = '2024' AND a.team_cd = 'DESK' AND c.clm_status IN ('C', 'CLOSED')",,2

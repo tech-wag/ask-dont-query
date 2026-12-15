@@ -45,3 +45,12 @@ See `CITATION.cff`.
 ## License
 
 MIT for the code in this repository. Third-party data keep their own licenses.
+
+## Additional baselines (added December 2026)
+
+| File | What it is |
+|---|---|
+| `src/agent.py` | Agent baseline: the model sees the schema and may run up to four read-only exploratory queries before answering |
+| `notebooks/04_agent_baseline.ipynb` | Runs the agent baseline for Claude Haiku 4.5, Claude Sonnet 5.5 and Gemini 3.5 Flash-Lite (run Part B only; Part A, a hosted Gemma model, was stopped because of API rate limits and is not used in the paper) |
+| `notebooks/05_local_open_model.ipynb` | Runs the open-weight Qwen2.5-Coder-7B-Instruct on a free Colab T4 GPU (4-bit, greedy decoding), no API key needed |
+| `results/results_agent.csv`, `results/results_local.csv` | Every answer from those two runs |

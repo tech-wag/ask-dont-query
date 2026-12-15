@@ -1,0 +1,969 @@
+dataset,db_id,rep,qid,tier,provider,model,condition,correct,outcome,input_tokens,output_tokens,joins_pred,joins_gold,latency_s,sql,error
+football,,0,q01,T1,local,qwen2.5-coder-7b-instruct,baseline,1,correct,224,11,0,0,1.17,SELECT COUNT(*) FROM results,
+football,,0,q01,T1,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,665,11,0,0,1.48,SELECT COUNT(*) FROM results,
+football,,0,q01,T1,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,1493,11,0,0,2.4,SELECT COUNT(*) FROM results,
+football,,0,q01,T1,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1568,11,0,0,2.72,SELECT COUNT(*) FROM results,
+football,,0,q02,T1,local,qwen2.5-coder-7b-instruct,baseline,1,correct,225,24,0,0,2.54,SELECT COUNT(*) FROM results WHERE home_team = 'Brazil' AND home_score > away_score,
+football,,0,q02,T1,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,666,24,0,0,2.47,SELECT COUNT(*) FROM results WHERE home_team = 'Brazil' AND home_score > away_score,
+football,,0,q02,T1,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,1494,24,0,0,3.36,SELECT COUNT(*) FROM results WHERE home_team = 'Brazil' AND home_score > away_score,
+football,,0,q02,T1,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1603,24,0,0,3.72,SELECT COUNT(*) FROM results WHERE home_team = 'Brazil' AND home_score > away_score,
+football,,0,q03,T1,local,qwen2.5-coder-7b-instruct,baseline,1,correct,227,24,0,0,2.56,SELECT COUNT(*) FROM results WHERE away_team = 'Argentina' AND away_score > home_score,
+football,,0,q03,T1,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,668,24,0,0,2.71,SELECT COUNT(*) FROM results WHERE away_team = 'Argentina' AND away_score > home_score,
+football,,0,q03,T1,local,qwen2.5-coder-7b-instruct,values_dump,0,nonexistent_table_or_column,1496,23,0,0,3.36,SELECT COUNT(*) FROM results WHERE away_team = 'Argentina' AND winner = 'away',no such column: winner
+football,,0,q03,T1,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1593,24,0,0,3.64,SELECT COUNT(*) FROM results WHERE away_team = 'Argentina' AND away_score > home_score,
+football,,0,q04,T1,local,qwen2.5-coder-7b-instruct,baseline,1,correct,225,23,0,0,2.23,SELECT COUNT(*) FROM results WHERE home_score = 0 AND away_score = 0,
+football,,0,q04,T1,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,666,23,0,0,2.85,SELECT COUNT(*) FROM results WHERE home_score = 0 AND away_score = 0,
+football,,0,q04,T1,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,1494,23,0,0,3.42,SELECT COUNT(*) FROM results WHERE home_score = 0 AND away_score = 0,
+football,,0,q04,T1,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1569,23,0,0,3.62,SELECT COUNT(*) FROM results WHERE home_score = 0 AND away_score = 0,
+football,,0,q05,T1,local,qwen2.5-coder-7b-instruct,baseline,1,correct,232,13,0,0,1.21,SELECT MAX(home_score) FROM results,
+football,,0,q05,T1,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,673,13,0,0,1.85,SELECT MAX(home_score) FROM results,
+football,,0,q05,T1,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,1501,13,0,0,2.97,SELECT MAX(home_score) FROM results,
+football,,0,q05,T1,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1576,13,0,0,2.94,SELECT MAX(home_score) FROM results,
+football,,0,q06,T1,local,qwen2.5-coder-7b-instruct,baseline,1,correct,228,20,0,0,1.77,SELECT COUNT(*) FROM results WHERE date LIKE '2022%',
+football,,0,q06,T1,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,669,20,0,0,2.24,SELECT COUNT(*) FROM results WHERE date LIKE '2022%',
+football,,0,q06,T1,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,1497,20,0,0,3.67,SELECT COUNT(*) FROM results WHERE date LIKE '2022%',
+football,,0,q06,T1,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1572,20,0,0,3.45,SELECT COUNT(*) FROM results WHERE date LIKE '2022%',
+football,,0,q07,T1,local,qwen2.5-coder-7b-instruct,baseline,1,correct,228,17,0,0,1.53,SELECT city FROM results ORDER BY date ASC LIMIT 1,
+football,,0,q07,T1,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,669,18,0,0,2.06,"SELECT MIN(date) AS earliest_match_date, city FROM results",
+football,,0,q07,T1,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,1497,15,0,0,2.89,SELECT MIN(date) AS earliest_match FROM results,
+football,,0,q07,T1,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1572,17,0,0,3.47,"SELECT MIN(date) AS earliest_date, city FROM results",
+football,,0,q08,T1,local,qwen2.5-coder-7b-instruct,baseline,1,correct,225,15,0,0,1.66,SELECT COUNT(DISTINCT tournament) FROM results,
+football,,0,q08,T1,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,666,15,0,0,1.8,SELECT COUNT(DISTINCT tournament) FROM results,
+football,,0,q08,T1,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,1494,15,0,0,2.83,SELECT COUNT(DISTINCT tournament) FROM results,
+football,,0,q08,T1,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1578,15,0,0,2.99,SELECT COUNT(DISTINCT tournament) FROM results,
+football,,0,q09,T1,local,qwen2.5-coder-7b-instruct,baseline,1,correct,227,20,0,0,1.84,SELECT AVG(home_score + away_score) AS avg_total_goals FROM results,
+football,,0,q09,T1,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,668,20,0,0,2.55,SELECT AVG(home_score + away_score) AS avg_total_goals FROM results,
+football,,0,q09,T1,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,1496,20,0,0,3.15,SELECT AVG(home_score + away_score) AS avg_total_goals FROM results,
+football,,0,q09,T1,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1662,20,0,0,3.49,SELECT AVG(home_score + away_score) AS avg_total_goals FROM results,
+football,,0,q10,T1,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,229,16,0,0,1.41,SELECT COUNT(*) FROM results WHERE country = 'Germany',
+football,,0,q10,T1,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,670,24,0,0,2.57,SELECT COUNT(*) FROM results WHERE home_team = 'Germany' OR away_team = 'Germany',
+football,,0,q10,T1,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,1498,24,0,0,3.94,SELECT COUNT(*) FROM results WHERE home_team = 'Germany' OR away_team = 'Germany',
+football,,0,q10,T1,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1706,24,0,0,3.89,SELECT COUNT(*) FROM results WHERE home_team = 'Germany' OR away_team = 'Germany',
+football,,0,q11,T1,local,qwen2.5-coder-7b-instruct,baseline,1,correct,227,19,0,0,1.63,SELECT SUM(home_score + away_score) AS total_goals FROM results,
+football,,0,q11,T1,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,668,19,0,0,2.08,SELECT SUM(home_score + away_score) AS total_goals FROM results,
+football,,0,q11,T1,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,1496,19,0,0,3.4,SELECT SUM(home_score + away_score) AS total_goals FROM results,
+football,,0,q11,T1,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1571,19,0,0,3.3,SELECT SUM(home_score + away_score) AS total_goals FROM results,
+football,,0,q12,T1,local,qwen2.5-coder-7b-instruct,baseline,1,correct,225,23,0,0,1.92,SELECT home_team FROM results GROUP BY home_team ORDER BY COUNT(*) DESC LIMIT 1,
+football,,0,q12,T1,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,666,23,0,0,2.42,SELECT home_team FROM results GROUP BY home_team ORDER BY COUNT(*) DESC LIMIT 1,
+football,,0,q12,T1,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,1494,23,0,0,3.66,SELECT home_team FROM results GROUP BY home_team ORDER BY COUNT(*) DESC LIMIT 1,
+football,,0,q12,T1,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1569,23,0,0,3.65,SELECT home_team FROM results GROUP BY home_team ORDER BY COUNT(*) DESC LIMIT 1,
+football,,0,q13,T1,local,qwen2.5-coder-7b-instruct,baseline,1,correct,227,16,0,0,1.42,SELECT COUNT(*) FROM results WHERE city = 'London',
+football,,0,q13,T1,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,668,16,0,0,1.9,SELECT COUNT(*) FROM results WHERE city = 'London',
+football,,0,q13,T1,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,1496,16,0,0,2.93,SELECT COUNT(*) FROM results WHERE city = 'London',
+football,,0,q13,T1,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1584,16,0,0,3.36,SELECT COUNT(*) FROM results WHERE city = 'London',
+football,,0,q14,T1,local,qwen2.5-coder-7b-instruct,baseline,1,correct,224,12,0,0,1.3,SELECT COUNT(*) FROM shootouts,
+football,,0,q14,T1,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,665,12,0,0,1.65,SELECT COUNT(*) FROM shootouts,
+football,,0,q14,T1,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,1493,12,0,0,2.64,SELECT COUNT(*) FROM shootouts,
+football,,0,q14,T1,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1568,12,0,0,2.74,SELECT COUNT(*) FROM shootouts,
+football,,0,q15,T1,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,224,19,0,0,1.67,SELECT COUNT(*) FROM goalscorers WHERE own_goal = 'yes',
+football,,0,q15,T1,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,665,19,0,0,2.34,SELECT COUNT(*) FROM goalscorers WHERE own_goal = 'TRUE',
+football,,0,q15,T1,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,1493,19,0,0,3.56,SELECT COUNT(*) FROM goalscorers WHERE own_goal = 'TRUE',
+football,,0,q15,T1,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1568,19,0,0,3.22,SELECT COUNT(*) FROM goalscorers WHERE own_goal = 'TRUE',
+football,,0,q16,T2,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,229,31,0,0,2.51,SELECT COUNT(*) FROM results WHERE tournament = 'World Cup' AND home_team = 'Brazil' OR away_team = 'Brazil',
+football,,0,q16,T2,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,670,32,0,0,3.06,SELECT COUNT(*) FROM results WHERE tournament = 'World Cup' AND (home_team = 'Brazil' OR away_team = 'Brazil'),
+football,,0,q16,T2,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,1498,23,0,0,3.81,SELECT COUNT(*) FROM results WHERE tournament = 'World Cup' AND neutral = 'FALSE',
+football,,0,q16,T2,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1670,46,0,0,5.47,"SELECT COUNT(*) 
+FROM results 
+WHERE (home_team = 'Brazil' OR away_team = 'Brazil') 
+AND tournament LIKE '%FIFA World Cup%' 
+AND tournament NOT LIKE '%qualification%'",
+football,,0,q17,T2,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,226,29,0,0,2.34,SELECT COUNT(*) FROM results WHERE country = 'USA' AND neutral = '0' AND home_score > away_score,
+football,,0,q17,T2,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,667,24,0,0,2.77,SELECT COUNT(*) FROM results WHERE home_team = 'USA' AND home_score > away_score,
+football,,0,q17,T2,local,qwen2.5-coder-7b-instruct,values_dump,0,nonexistent_table_or_column,1495,23,0,0,3.78,SELECT COUNT(*) FROM results WHERE home_team = 'USA' AND winner = 'USA',no such column: winner
+football,,0,q17,T2,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1575,24,0,0,3.68,SELECT COUNT(*) FROM results WHERE home_team = 'USA' AND home_score > away_score,
+football,,0,q18,T2,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,227,42,0,0,3.39,SELECT COUNT(*) FROM results WHERE (home_team = 'Korea' AND away_team = 'Japan') OR (home_team = 'Japan' AND away_team = 'Korea'),
+football,,0,q18,T2,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,668,42,0,0,4.59,SELECT COUNT(*) FROM results WHERE (home_team = 'Korea' AND away_team = 'Japan') OR (home_team = 'Japan' AND away_team = 'Korea'),
+football,,0,q18,T2,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,1496,42,0,0,4.8,SELECT COUNT(*) FROM results WHERE (home_team = 'Korea' AND away_team = 'Japan') OR (home_team = 'Japan' AND away_team = 'Korea'),
+football,,0,q18,T2,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1692,42,0,0,5.17,SELECT COUNT(*) FROM results WHERE (home_team = 'South Korea' AND away_team = 'Japan') OR (home_team = 'Japan' AND away_team = 'South Korea'),
+football,,0,q19,T2,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,225,16,0,0,1.71,SELECT COUNT(*) FROM results WHERE neutral = '1',
+football,,0,q19,T2,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,666,16,0,0,2.16,SELECT COUNT(*) FROM results WHERE neutral = 'TRUE',
+football,,0,q19,T2,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,1494,16,0,0,2.89,SELECT COUNT(*) FROM results WHERE neutral = 'TRUE',
+football,,0,q19,T2,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1569,16,0,0,3.05,SELECT COUNT(*) FROM results WHERE neutral = 'TRUE',
+football,,0,q20,T2,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,228,36,0,0,2.93,SELECT COUNT(*) FROM results WHERE home_team = 'Côte d''Ivoire' OR away_team = 'Côte d''Ivoire',
+football,,0,q20,T2,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,669,36,0,0,4.18,SELECT COUNT(*) FROM results WHERE home_team = 'Côte d''Ivoire' OR away_team = 'Côte d''Ivoire',
+football,,0,q20,T2,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,1497,36,0,0,4.39,SELECT COUNT(*) FROM results WHERE home_team = 'Côte d''Ivoire' OR away_team = 'Côte d''Ivoire',
+football,,0,q20,T2,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1572,36,0,0,4.57,SELECT COUNT(*) FROM results WHERE home_team = 'Côte d''Ivoire' OR away_team = 'Côte d''Ivoire',
+football,,0,q21,T2,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,230,37,0,0,3.44,SELECT COUNT(*) FROM results WHERE tournament = 'Euro' AND (home_team = 'England' OR away_team = 'England') AND neutral = '0',
+football,,0,q21,T2,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,671,37,0,0,4.07,SELECT COUNT(*) FROM results WHERE (home_team = 'England' OR away_team = 'England') AND tournament LIKE '%Euro%' AND neutral = 'FALSE',
+football,,0,q21,T2,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,1499,36,0,0,4.4,SELECT COUNT(*) FROM results WHERE home_team = 'England' OR away_team = 'England' AND tournament LIKE '%Euro%' AND neutral = 'FALSE',
+football,,0,q21,T2,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1610,51,0,0,6.38,"SELECT COUNT(*) 
+FROM results 
+WHERE (home_team = 'England' OR away_team = 'England') 
+AND tournament LIKE '%Euro%' 
+AND NOT (tournament LIKE '%qualification%' OR tournament LIKE '%qualifier%')",
+football,,0,q22,T2,local,qwen2.5-coder-7b-instruct,baseline,1,correct,226,25,0,0,2.39,SELECT COUNT(*) FROM results WHERE tournament = 'Copa América' AND home_score = away_score,
+football,,0,q22,T2,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,667,25,0,0,2.53,SELECT COUNT(*) FROM results WHERE tournament = 'Copa América' AND home_score = away_score,
+football,,0,q22,T2,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,1495,25,0,0,3.58,SELECT COUNT(*) FROM results WHERE tournament = 'Copa América' AND home_score = away_score,
+football,,0,q22,T2,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1669,25,0,0,4.37,SELECT COUNT(*) FROM results WHERE tournament = 'Copa América' AND home_score = away_score,
+football,,0,q23,T2,local,qwen2.5-coder-7b-instruct,baseline,0,nonexistent_table_or_column,229,42,0,0,3.77,SELECT COUNT(*) FROM results WHERE tournament = 'World Cup qualifier' AND (home_team = 'Holland' OR away_team = 'Holland') AND winner = 'Holland',no such column: winner
+football,,0,q23,T2,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,670,52,0,0,4.57,SELECT COUNT(*) FROM results WHERE (home_team = 'Holland' AND home_score > away_score) OR (away_team = 'Holland' AND away_score > home_score) AND tournament LIKE '%World Cup Qualifier%',
+football,,0,q23,T2,local,qwen2.5-coder-7b-instruct,values_dump,0,nonexistent_table_or_column,1498,42,0,0,5.1,SELECT COUNT(*) FROM results WHERE tournament = 'World Cup qualifier' AND (home_team = 'Holland' OR away_team = 'Holland') AND winner = 'Holland',no such column: winner
+football,,0,q23,T2,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1678,76,1,0,7.77,"SELECT COUNT(*) 
+FROM goalscorers 
+JOIN results ON goalscorers.date = results.date AND goalscorers.team IN (results.home_team, results.away_team) 
+WHERE goalscorers.scorer = 'John Holland' OR goalscorers.assist = 'Matt Holland' 
+AND results.tournament LIKE '%World Cup qualification%'",
+football,,0,q24,T2,local,qwen2.5-coder-7b-instruct,baseline,0,nonexistent_table_or_column,230,55,0,0,4.65,"SELECT COUNT(*) 
+FROM results 
+WHERE tournament = 'Africa Cup of Nations' AND (home_team = 'Egypt' OR away_team = 'Egypt') AND winner = CASE WHEN home_team = 'Egypt' THEN home_team ELSE away_team END",no such column: winner
+football,,0,q24,T2,local,qwen2.5-coder-7b-instruct,sample_rows,0,nonexistent_table_or_column,671,40,0,0,4.19,SELECT COUNT(*) FROM results WHERE tournament = 'Africa Cup of Nations' AND (home_team = 'Egypt' OR away_team = 'Egypt') AND winner = 'Egypt',no such column: winner
+football,,0,q24,T2,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,1499,83,0,0,7.86,"SELECT COUNT(*) 
+FROM results 
+WHERE home_team = 'Egypt' OR away_team = 'Egypt' 
+AND tournament = 'Africa Cup of Nations' 
+AND (home_team IS NOT NULL AND away_team IS NOT NULL) 
+AND (home_team != 'Egypt' OR home_score > away_score) 
+OR (away_team != 'Egypt' OR away_score > home_score)",
+football,,0,q24,T2,local,qwen2.5-coder-7b-instruct,grounded,0,nonexistent_table_or_column,1725,28,0,0,4.61,"SELECT COUNT(*) 
+FROM results 
+WHERE tournament = 'African Cup of Nations' AND winner = 'Egypt'",no such column: winner
+football,,0,q25,T2,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,229,17,0,0,1.49,SELECT current FROM former_names WHERE former = 'Zaire',
+football,,0,q25,T2,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,670,17,0,0,1.97,SELECT current FROM former_names WHERE former = 'Zaire',
+football,,0,q25,T2,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,1498,19,0,0,3.12,SELECT current FROM former_names WHERE former = 'Zaïre',
+football,,0,q25,T2,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1604,19,0,0,3.65,SELECT current FROM former_names WHERE former = 'Zaïre',
+football,,0,q26,T2,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,224,18,0,0,1.96,SELECT COUNT(*) FROM results WHERE country = 'Czech Republic',
+football,,0,q26,T2,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,665,28,0,0,2.81,SELECT COUNT(*) FROM results WHERE home_team = 'Czechia' OR away_team = 'Czechia',
+football,,0,q26,T2,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,1493,28,0,0,3.79,SELECT COUNT(*) FROM results WHERE home_team = 'Czechia' OR away_team = 'Czechia',
+football,,0,q26,T2,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1592,28,0,0,4.34,SELECT COUNT(*) FROM results WHERE home_team = 'Czech Republic' OR away_team = 'Czech Republic',
+football,,0,q27,T2,local,qwen2.5-coder-7b-instruct,baseline,1,correct,223,21,0,0,2.2,SELECT COUNT(*) FROM goalscorers WHERE scorer = 'Lionel Messi',
+football,,0,q27,T2,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,664,21,0,0,2.27,SELECT COUNT(*) FROM goalscorers WHERE scorer = 'Lionel Messi',
+football,,0,q27,T2,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,1492,19,0,0,3.1,SELECT COUNT(*) FROM goalscorers WHERE scorer = 'Messi',
+football,,0,q27,T2,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1593,21,0,0,3.48,SELECT COUNT(*) FROM goalscorers WHERE scorer = 'Lionel Messi',
+football,,0,q28,T2,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,225,33,0,0,3.19,SELECT COUNT(*) FROM goalscorers WHERE scorer = 'Ronaldo' AND team = 'Portugal' AND penalty = 'Yes',
+football,,0,q28,T2,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,666,33,0,0,3.54,SELECT COUNT(*) FROM goalscorers WHERE scorer = 'Ronaldo' AND team = 'Portugal' AND penalty = 'TRUE',
+football,,0,q28,T2,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,1494,33,0,0,4.13,SELECT COUNT(*) FROM goalscorers WHERE scorer = 'Ronaldo' AND team = 'Portugal' AND penalty = 'TRUE',
+football,,0,q28,T2,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1755,33,0,0,4.83,SELECT COUNT(*) FROM goalscorers WHERE scorer = 'Ronaldo' AND team = 'Portugal' AND penalty = 'TRUE',
+football,,0,q29,T2,local,qwen2.5-coder-7b-instruct,baseline,1,correct,229,26,0,0,2.6,SELECT COUNT(*) FROM results WHERE tournament = 'Friendly' AND date LIKE '2019%',
+football,,0,q29,T2,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,670,26,0,0,2.64,SELECT COUNT(*) FROM results WHERE tournament = 'Friendly' AND date LIKE '2019%',
+football,,0,q29,T2,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,1498,26,0,0,3.66,SELECT COUNT(*) FROM results WHERE tournament = 'Friendly' AND date LIKE '2019%',
+football,,0,q29,T2,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1577,26,0,0,3.9,SELECT COUNT(*) FROM results WHERE tournament = 'Friendly' AND date LIKE '2019%',
+football,,0,q30,T2,local,qwen2.5-coder-7b-instruct,baseline,0,nonexistent_table_or_column,231,26,0,0,2.73,SELECT COUNT(*) FROM results WHERE tournament = 'CONCACAF Gold Cup' AND winner = 'Mexico',no such column: winner
+football,,0,q30,T2,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,672,55,0,0,5.12,SELECT COUNT(*) FROM results WHERE tournament = 'CONCACAF Gold Cup' AND (home_team = 'Mexico' OR away_team = 'Mexico') AND (home_score > away_score OR away_score > home_score) AND neutral = 'FALSE',
+football,,0,q30,T2,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,1500,47,0,0,5.25,SELECT COUNT(*) FROM results WHERE tournament = 'CONCACAF Gold Cup' AND home_team = 'Mexico' AND home_score > away_score OR away_team = 'Mexico' AND away_score > home_score,
+football,,0,q30,T2,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1702,61,0,0,7.2,"SELECT COUNT(*) 
+FROM results 
+WHERE tournament = 'CONCACAF Gold Cup' AND home_team = 'Mexico' AND home_score > away_score
+   OR tournament = 'CONCACAF Gold Cup' AND away_team = 'Mexico' AND away_score > home_score",
+football,,0,q31,T2,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,228,31,0,0,2.58,SELECT COUNT(*) FROM results WHERE country = 'Iran' AND tournament LIKE '%Asian Cup Qualifying%' AND neutral = '0',
+football,,0,q31,T2,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,669,27,0,0,2.74,SELECT COUNT(*) FROM results WHERE home_team = 'Iran' AND tournament LIKE '%Asian Cup Qualifying%',
+football,,0,q31,T2,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,1497,27,0,0,4.24,SELECT COUNT(*) FROM results WHERE home_team = 'Iran' AND tournament LIKE '%Asian Cup Qualifying%',
+football,,0,q31,T2,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1660,29,0,0,4.16,"SELECT COUNT(*) 
+FROM results 
+WHERE home_team = 'Iran' AND tournament = 'AFC Asian Cup qualification'",
+football,,0,q32,T2,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,224,17,0,0,1.51,SELECT COUNT(*) FROM results WHERE country = 'UAE',
+football,,0,q32,T2,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,665,26,0,0,2.62,SELECT COUNT(*) FROM results WHERE home_team = 'UAE' OR away_team = 'UAE',
+football,,0,q32,T2,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,1493,26,0,0,4.14,SELECT COUNT(*) FROM results WHERE home_team = 'UAE' OR away_team = 'UAE',
+football,,0,q32,T2,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1592,28,0,0,3.98,SELECT COUNT(*) FROM results WHERE home_team = 'United Arab Emirates' OR away_team = 'United Arab Emirates',
+football,,0,q33,T2,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,224,16,0,0,1.42,SELECT COUNT(*) FROM results WHERE city = 'Rio',
+football,,0,q33,T2,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,665,16,0,0,1.91,SELECT COUNT(*) FROM results WHERE city = 'Rio',
+football,,0,q33,T2,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,1493,16,0,0,2.93,SELECT COUNT(*) FROM results WHERE city = 'Rio',
+football,,0,q33,T2,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1598,23,0,0,4.03,"SELECT COUNT(*) FROM results WHERE city IN ('Rio de Janeiro', 'Rio Maior')",
+football,,0,q34,T2,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,231,24,0,0,2.03,SELECT COUNT(*) FROM results WHERE country = 'Spain' AND tournament = 'Nations League',
+football,,0,q34,T2,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,672,48,0,0,4.31,SELECT COUNT(*) FROM results WHERE tournament = 'Nations League' AND (home_team = 'Spain' AND home_score > away_score) OR (away_team = 'Spain' AND away_score > home_score),
+football,,0,q34,T2,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,1500,26,0,0,3.68,SELECT COUNT(*) FROM results WHERE home_team = 'Spain' AND tournament = 'UEFA Nations League',
+football,,0,q34,T2,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1674,51,0,0,5.88,"SELECT COUNT(*) 
+FROM results 
+WHERE (home_team = 'Spain' AND home_score > away_score) OR (away_team = 'Spain' AND away_score > home_score)
+AND tournament = 'UEFA Nations League'",
+football,,0,q35,T2,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,227,17,0,0,1.5,SELECT COUNT(*) FROM shootouts WHERE winner != 'England',
+football,,0,q35,T2,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,668,39,0,0,3.62,SELECT COUNT(*) FROM shootouts WHERE (home_team = 'England' AND winner != 'England') OR (away_team = 'England' AND winner != 'England'),
+football,,0,q35,T2,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,1496,17,0,0,3.28,SELECT COUNT(*) FROM shootouts WHERE winner != 'England',
+football,,0,q35,T2,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1607,41,0,0,4.95,"SELECT COUNT(*) 
+FROM shootouts 
+WHERE (home_team = 'England' AND winner != 'England') OR (away_team = 'England' AND winner != 'England')",
+football,,0,q36,T3,local,qwen2.5-coder-7b-instruct,baseline,0,nonexistent_table_or_column,238,26,0,1,2.19,SELECT COUNT(*) FROM goalscorers WHERE team = 'Brazil' AND tournament = 'World Cup Final',no such column: tournament
+football,,0,q36,T3,local,qwen2.5-coder-7b-instruct,sample_rows,0,nonexistent_table_or_column,679,26,0,1,2.73,SELECT COUNT(*) FROM goalscorers WHERE team = 'Brazil' AND tournament = 'World Cup Final',no such column: tournament
+football,,0,q36,T3,local,qwen2.5-coder-7b-instruct,values_dump,0,nonexistent_table_or_column,1507,27,0,1,4.25,SELECT COUNT(*) FROM goalscorers WHERE team = 'Brazil' AND tournament LIKE '%World Cup Final%',no such column: tournament
+football,,0,q36,T3,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1665,44,0,1,5.41,"SELECT SUM(home_score + away_score) AS total_goals
+FROM results
+WHERE tournament = 'FIFA World Cup' AND (home_team = 'Brazil' OR away_team = 'Brazil')",
+football,,0,q37,T3,local,qwen2.5-coder-7b-instruct,baseline,0,sql_error,232,91,1,1,8.1,"SELECT scorer 
+FROM goalscorers 
+JOIN results ON goalscorers.date = results.date AND (goalscorers.home_team = results.home_team OR goalscorers.away_team = results.away_team) 
+WHERE country = 'Germany' AND tournament LIKE '%World Cup Final%' 
+GROUP BY scorer 
+ORDER BY SUM(CASE WHEN team = home_team THEN home_score ELSE away_score END) DESC 
+LIMIT 1",ambiguous column name: home_team
+football,,0,q37,T3,local,qwen2.5-coder-7b-instruct,sample_rows,0,nonexistent_table_or_column,673,37,0,1,3.5,SELECT scorer FROM goalscorers WHERE team = 'Germany' AND tournament = 'World Cup Final' GROUP BY scorer ORDER BY COUNT(*) DESC LIMIT 1,no such column: tournament
+football,,0,q37,T3,local,qwen2.5-coder-7b-instruct,values_dump,0,nonexistent_table_or_column,1501,42,0,1,4.86,"SELECT scorer 
+FROM goalscorers 
+WHERE team = 'Germany' AND tournament LIKE '%World Cup Final%' 
+GROUP BY scorer 
+ORDER BY COUNT(*) DESC 
+LIMIT 1",no such column: tournament
+football,,0,q37,T3,local,qwen2.5-coder-7b-instruct,grounded,0,nonexistent_table_or_column,1772,95,0,1,9.54,"SELECT scorer 
+FROM goalscorers 
+WHERE team = 'Germany' AND tournament = 'FIFA World Cup' AND date IN (
+    SELECT date 
+    FROM results 
+    WHERE tournament = 'FIFA World Cup' AND (home_team = 'Germany' OR away_team = 'Germany') AND (home_score IS NOT NULL AND away_score IS NOT NULL)
+) 
+GROUP BY scorer 
+ORDER BY COUNT(*) DESC 
+LIMIT 1",no such column: tournament
+football,,0,q38,T3,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,231,47,0,1,3.75,SELECT COUNT(*) FROM shootouts WHERE winner IS NOT NULL AND date IN ( SELECT date FROM results WHERE tournament = 'World Cup' AND (home_team = 'France' OR away_team = 'France') ),
+football,,0,q38,T3,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,672,41,0,1,4.56,SELECT COUNT(*) FROM shootouts WHERE date IN ( SELECT date FROM results WHERE tournament = 'World Cup' AND (home_score < away_score OR away_score < home_score) ),
+football,,0,q38,T3,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,1500,39,0,1,4.61,SELECT COUNT(*) FROM shootouts WHERE date IN ( SELECT date FROM results WHERE tournament = 'World Cup' AND (home_team IS NULL OR away_team IS NULL) ),
+football,,0,q38,T3,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1632,31,0,1,4.22,"SELECT COUNT(*) FROM shootouts WHERE date IN (
+    SELECT date FROM results WHERE tournament = 'FIFA World Cup final'
+)",
+football,,0,q39,T3,local,qwen2.5-coder-7b-instruct,baseline,0,nonexistent_table_or_column,228,41,0,1,4.07,"SELECT scorer 
+FROM goalscorers 
+WHERE tournament = 'Copa América' 
+GROUP BY scorer 
+ORDER BY SUM(home_score + away_score) DESC 
+LIMIT 1",no such column: tournament
+football,,0,q39,T3,local,qwen2.5-coder-7b-instruct,sample_rows,0,nonexistent_table_or_column,669,31,0,1,3.05,SELECT scorer FROM goalscorers WHERE tournament = 'Copa América' GROUP BY scorer ORDER BY COUNT(*) DESC LIMIT 1,no such column: tournament
+football,,0,q39,T3,local,qwen2.5-coder-7b-instruct,values_dump,0,nonexistent_table_or_column,1497,36,0,1,4.41,"SELECT scorer 
+FROM goalscorers 
+WHERE tournament = 'Copa América' 
+GROUP BY scorer 
+ORDER BY COUNT(*) DESC 
+LIMIT 1",no such column: tournament
+football,,0,q39,T3,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1671,73,0,1,8.31,"SELECT scorer 
+FROM goalscorers 
+WHERE team IN (
+    SELECT home_team 
+    FROM results 
+    WHERE tournament = 'Copa América'
+) OR team IN (
+    SELECT away_team 
+    FROM results 
+    WHERE tournament = 'Copa América'
+)
+GROUP BY scorer 
+ORDER BY COUNT(*) DESC 
+LIMIT 1",
+football,,0,q40,T3,local,qwen2.5-coder-7b-instruct,baseline,0,nonexistent_table_or_column,230,26,0,1,2.18,SELECT COUNT(*) FROM shootouts WHERE winner = 'Argentina' AND tournament LIKE '%World Cup Final%',no such column: tournament
+football,,0,q40,T3,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,671,34,0,1,3.23,SELECT COUNT(*) FROM shootouts WHERE winner = 'Argentina' AND date IN ( SELECT date FROM results WHERE tournament = 'World Cup Final' ),
+football,,0,q40,T3,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,1499,39,0,1,5.29,SELECT COUNT(*) FROM shootouts WHERE winner = 'Argentina' AND date IN ( SELECT date FROM results WHERE tournament = 'World Cup' AND neutral = 'FALSE' ),
+football,,0,q40,T3,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1673,19,0,1,3.51,"SELECT COUNT(*) 
+FROM shootouts 
+WHERE winner = 'Argentina'",
+football,,0,q41,T3,local,qwen2.5-coder-7b-instruct,baseline,0,nonexistent_table_or_column,227,30,0,1,2.51,SELECT tournament FROM goalscorers WHERE own_goal = 'yes' GROUP BY tournament ORDER BY COUNT(*) DESC LIMIT 1,no such column: tournament
+football,,0,q41,T3,local,qwen2.5-coder-7b-instruct,sample_rows,0,nonexistent_table_or_column,668,30,0,1,3.02,SELECT tournament FROM goalscorers WHERE own_goal = 'TRUE' GROUP BY tournament ORDER BY COUNT(*) DESC LIMIT 1,no such column: tournament
+football,,0,q41,T3,local,qwen2.5-coder-7b-instruct,values_dump,0,nonexistent_table_or_column,1496,30,0,1,4.51,SELECT tournament FROM goalscorers WHERE own_goal = 'TRUE' GROUP BY tournament ORDER BY COUNT(*) DESC LIMIT 1,no such column: tournament
+football,,0,q41,T3,local,qwen2.5-coder-7b-instruct,grounded,0,nonexistent_table_or_column,1571,30,0,1,4.09,SELECT tournament FROM goalscorers WHERE own_goal = 'TRUE' GROUP BY tournament ORDER BY COUNT(*) DESC LIMIT 1,no such column: tournament
+football,,0,q42,T3,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,247,93,0,1,7.85,"SELECT COUNT(*) 
+FROM goalscorers 
+WHERE team IN (
+    SELECT home_team 
+    FROM results 
+    WHERE tournament = 'World Cup' AND neutral = '0'
+) OR team IN (
+    SELECT away_team 
+    FROM results 
+    WHERE tournament = 'World Cup' AND neutral = '0'
+)
+GROUP BY scorer, date
+HAVING COUNT(scorer) >= 3 AND own_goal = '0'",
+football,,0,q42,T3,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,688,50,0,1,4.73,SELECT COUNT(*) FROM goalscorers WHERE team IN ( SELECT home_team FROM results WHERE tournament = 'World Cup' AND (home_score = 3 OR away_score = 3) ) AND own_goal = 'FALSE',
+football,,0,q42,T3,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,1516,66,0,1,6.59,"SELECT COUNT(*) 
+FROM goalscorers 
+WHERE team IN (
+    SELECT home_team 
+    FROM results 
+    WHERE tournament = 'World Cup' AND (home_team IS NOT NULL OR away_team IS NOT NULL)
+) 
+GROUP BY scorer 
+HAVING COUNT(scorer) >= 3",
+football,,0,q42,T3,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1646,73,0,1,7.33,"SELECT COUNT(*) 
+FROM goalscorers 
+WHERE team IN (
+    SELECT home_team 
+    FROM results 
+    WHERE tournament = 'FIFA World Cup' AND (home_team = 'France' OR away_team = 'France')
+) 
+AND minute >= 90 
+GROUP BY scorer 
+HAVING COUNT(*) >= 3",
+football,,0,q43,T3,local,qwen2.5-coder-7b-instruct,baseline,0,nonexistent_table_or_column,237,24,0,1,2.02,SELECT COUNT(*) FROM goalscorers WHERE minute >= 90 AND tournament = 'Euro',no such column: tournament
+football,,0,q43,T3,local,qwen2.5-coder-7b-instruct,sample_rows,0,nonexistent_table_or_column,678,24,0,1,3.04,SELECT COUNT(*) FROM goalscorers WHERE minute >= 90 AND tournament = 'Euro',no such column: tournament
+football,,0,q43,T3,local,qwen2.5-coder-7b-instruct,values_dump,0,nonexistent_table_or_column,1506,24,0,1,3.7,SELECT COUNT(*) FROM goalscorers WHERE minute >= 90 AND tournament = 'Euro',no such column: tournament
+football,,0,q43,T3,local,qwen2.5-coder-7b-instruct,grounded,0,nonexistent_table_or_column,1581,25,0,1,3.76,SELECT COUNT(*) FROM goalscorers WHERE minute >= 90 AND tournament = 'Euro final',no such column: tournament
+football,,0,q44,T3,local,qwen2.5-coder-7b-instruct,baseline,0,nonexistent_table_or_column,227,29,0,1,2.43,SELECT COUNT(*) FROM goalscorers WHERE scorer = 'Lionel Messi' AND tournament = 'Copa América',no such column: tournament
+football,,0,q44,T3,local,qwen2.5-coder-7b-instruct,sample_rows,0,nonexistent_table_or_column,668,29,0,1,3.5,SELECT COUNT(*) FROM goalscorers WHERE scorer = 'Lionel Messi' AND tournament = 'Copa América',no such column: tournament
+football,,0,q44,T3,local,qwen2.5-coder-7b-instruct,values_dump,0,nonexistent_table_or_column,1496,29,0,1,3.89,SELECT COUNT(*) FROM goalscorers WHERE scorer = 'Lionel Messi' AND tournament = 'Copa América',no such column: tournament
+football,,0,q44,T3,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1702,55,0,1,6.2,SELECT COUNT(*) FROM goalscorers WHERE scorer = 'Lionel Messi' AND team IN (SELECT home_team FROM results WHERE tournament = 'Copa América') OR team IN (SELECT away_team FROM results WHERE tournament = 'Copa América'),
+football,,0,q45,T3,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,231,61,1,1,5.73,"SELECT COUNT(*) FROM shootouts 
+JOIN results ON shootouts.home_team = results.home_team AND shootouts.away_team = results.away_team 
+WHERE results.tournament LIKE '%Euros%' AND results.neutral = '0' AND shootouts.winner = 'Italy'",
+football,,0,q45,T3,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,672,26,0,1,2.61,SELECT COUNT(*) FROM shootouts WHERE winner = 'Italy' AND date NOT LIKE '%qualifier%',
+football,,0,q45,T3,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,1500,33,0,1,4.15,SELECT COUNT(*) FROM shootouts WHERE winner = 'Italy' AND date LIKE '%Euros%' AND date NOT LIKE '%qualifiers%',
+football,,0,q45,T3,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1597,60,0,1,7.0,"SELECT COUNT(*) 
+FROM shootouts 
+WHERE winner = 'Italy' AND date IN (
+    SELECT date 
+    FROM results 
+    WHERE tournament LIKE '%Euro%'
+) AND date NOT IN (
+    SELECT date 
+    FROM results 
+    WHERE tournament LIKE '%qualification%'
+)",
+football,,0,q46,T4,local,qwen2.5-coder-7b-instruct,baseline,0,nonexistent_table_or_column,229,29,0,0,2.38,SELECT winner FROM shootouts WHERE tournament = 'World Cup' GROUP BY winner ORDER BY COUNT(*) DESC LIMIT 1,no such column: tournament
+football,,0,q46,T4,local,qwen2.5-coder-7b-instruct,sample_rows,0,nonexistent_table_or_column,670,29,0,0,2.85,SELECT winner FROM shootouts WHERE tournament = 'World Cup' GROUP BY winner ORDER BY COUNT(*) DESC LIMIT 1,no such column: tournament
+football,,0,q46,T4,local,qwen2.5-coder-7b-instruct,values_dump,0,nonexistent_table_or_column,1498,29,0,0,4.05,SELECT winner FROM shootouts WHERE tournament = 'World Cup' GROUP BY winner ORDER BY COUNT(*) DESC LIMIT 1,no such column: tournament
+football,,0,q46,T4,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1644,42,0,0,5.02,"SELECT winner FROM shootouts WHERE date IN (
+    SELECT date FROM results WHERE tournament = 'FIFA World Cup Final'
+) GROUP BY winner ORDER BY COUNT(*) DESC LIMIT 1",
+football,,0,q47,T4,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,226,40,0,0,3.24,SELECT CAST(SUM(CASE WHEN winner = 'Brazil' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(*) FROM shootouts,
+football,,0,q47,T4,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,667,40,0,0,3.74,SELECT CAST(SUM(CASE WHEN winner = 'Brazil' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(*) FROM shootouts,
+football,,0,q47,T4,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,1495,40,0,0,5.27,SELECT CAST(SUM(CASE WHEN winner = 'Brazil' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(*) FROM shootouts,
+football,,0,q47,T4,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1604,86,0,0,8.4,"SELECT CAST(SUM(CASE WHEN home_team = 'Brazil' AND home_score > away_score THEN 1 ELSE 0 END) + 
+       SUM(CASE WHEN away_team = 'Brazil' AND away_score > home_score THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(*) FROM results WHERE home_team = 'Brazil' OR away_team = 'Brazil'",
+football,,0,q48,T4,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,224,30,0,0,3.08,SELECT date FROM results WHERE date LIKE '%/%/00' GROUP BY date ORDER BY COUNT(*) DESC LIMIT 1,
+football,,0,q48,T4,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,665,27,0,0,2.83,SELECT date FROM results WHERE date LIKE '%/%' GROUP BY date ORDER BY COUNT(*) DESC LIMIT 1,
+football,,0,q48,T4,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,1493,27,0,0,3.73,SELECT date FROM results WHERE date LIKE '%/%' GROUP BY date ORDER BY COUNT(*) DESC LIMIT 1,
+football,,0,q48,T4,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1568,21,0,0,3.41,SELECT date FROM results GROUP BY date ORDER BY COUNT(*) DESC LIMIT 1,
+football,,0,q49,T4,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,232,52,0,0,5.08,"SELECT home_team AS team, SUM(home_score) + SUM(away_score) AS total_goals
+FROM results
+WHERE date LIKE '2018%'
+GROUP BY home_team
+ORDER BY total_goals DESC
+LIMIT 1",
+football,,0,q49,T4,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,673,48,0,0,4.36,SELECT team FROM goalscorers WHERE date LIKE '2018%' GROUP BY team ORDER BY SUM(CASE WHEN own_goal = 'FALSE' THEN 1 ELSE 0 END) DESC LIMIT 1,
+football,,0,q49,T4,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,1501,78,0,0,8.07,"SELECT home_team, SUM(home_score) as total_goals
+FROM results
+WHERE date LIKE '%2018%'
+GROUP BY home_team
+UNION ALL
+SELECT away_team, SUM(away_score) as total_goals
+FROM results
+WHERE date LIKE '%2018%'
+GROUP BY away_team
+ORDER BY total_goals DESC
+LIMIT 1",
+football,,0,q49,T4,local,qwen2.5-coder-7b-instruct,grounded,0,nonexistent_table_or_column,1576,45,0,0,5.19,"SELECT team, SUM(home_score + away_score) AS total_goals
+FROM results
+WHERE date LIKE '2018%'
+GROUP BY team
+ORDER BY total_goals DESC
+LIMIT 1",no such column: team
+football,,0,q50,T4,local,qwen2.5-coder-7b-instruct,baseline,1,correct,228,46,0,0,3.6,SELECT COUNT(*) FROM results WHERE (home_team = 'England' AND home_score - away_score >= 3) OR (away_team = 'England' AND away_score - home_score >= 3),
+football,,0,q50,T4,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,669,46,0,0,4.98,SELECT COUNT(*) FROM results WHERE (home_team = 'England' AND home_score - away_score >= 3) OR (away_team = 'England' AND away_score - home_score >= 3),
+football,,0,q50,T4,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,1497,46,0,0,5.12,SELECT COUNT(*) FROM results WHERE (home_team = 'England' AND home_score - away_score >= 3) OR (away_team = 'England' AND away_score - home_score >= 3),
+football,,0,q50,T4,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1620,48,0,0,5.86,"SELECT COUNT(*) 
+FROM results 
+WHERE (home_team = 'England' AND home_score - away_score >= 3) OR (away_team = 'England' AND away_score - home_score >= 3)",
+football,,0,q51,T4,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,231,50,0,0,4.48,"SELECT MAX(away_score - home_score) AS max_goal_difference
+FROM results
+WHERE tournament = 'World Cup' AND (home_team IN ('France', 'Germany') OR away_team IN ('France', 'Germany'))",
+football,,0,q51,T4,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,672,43,0,0,3.88,"SELECT MAX(away_score - home_score) AS max_goal_difference
+FROM results
+WHERE tournament = 'World Cup' AND (home_team IS NOT NULL OR away_team IS NOT NULL)",
+football,,0,q51,T4,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,1500,28,0,0,3.79,SELECT MAX(ABS(home_score - away_score)) AS max_goal_difference FROM results WHERE tournament = 'World Cup',
+football,,0,q51,T4,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1646,30,0,0,4.4,"SELECT MAX(home_score - away_score) AS max_goal_difference
+FROM results
+WHERE tournament = 'FIFA World Cup'",
+football,,0,q52,T4,local,qwen2.5-coder-7b-instruct,baseline,1,correct,227,54,0,0,4.24,SELECT COUNT(*) FROM results WHERE (home_team = 'Brazil' AND away_team = 'Argentina' AND home_score = away_score) OR (home_team = 'Argentina' AND away_team = 'Brazil' AND home_score = away_score),
+football,,0,q52,T4,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,668,54,0,0,4.95,SELECT COUNT(*) FROM results WHERE (home_team = 'Brazil' AND away_team = 'Argentina' AND home_score = away_score) OR (home_team = 'Argentina' AND away_team = 'Brazil' AND home_score = away_score),
+football,,0,q52,T4,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,1496,54,0,0,6.2,SELECT COUNT(*) FROM results WHERE (home_team = 'Brazil' AND away_team = 'Argentina' AND home_score = away_score) OR (home_team = 'Argentina' AND away_team = 'Brazil' AND home_score = away_score),
+football,,0,q52,T4,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1633,56,0,0,6.04,"SELECT COUNT(*) 
+FROM results 
+WHERE (home_team = 'Brazil' AND away_team = 'Argentina' AND home_score = away_score) OR (home_team = 'Argentina' AND away_team = 'Brazil' AND home_score = away_score)",
+football,,0,q53,T4,local,qwen2.5-coder-7b-instruct,baseline,1,correct,229,30,0,0,3.05,SELECT country FROM results WHERE tournament = 'FIFA World Cup' GROUP BY country ORDER BY COUNT(*) DESC LIMIT 1,
+football,,0,q53,T4,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,670,28,0,0,2.98,SELECT country FROM results WHERE tournament = 'World Cup' GROUP BY country ORDER BY COUNT(*) DESC LIMIT 1,
+football,,0,q53,T4,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,1498,30,0,0,3.93,SELECT country FROM results WHERE tournament = 'FIFA World Cup' GROUP BY country ORDER BY COUNT(*) DESC LIMIT 1,
+football,,0,q53,T4,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1672,30,0,0,4.56,SELECT country FROM results WHERE tournament = 'FIFA World Cup' GROUP BY country ORDER BY COUNT(*) DESC LIMIT 1,
+football,,0,q54,T4,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,232,23,0,0,2.36,SELECT COUNT(*) FROM results WHERE neutral = '1' AND home_score > away_score,
+football,,0,q54,T4,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,673,23,0,0,2.48,SELECT COUNT(*) FROM results WHERE neutral = 'TRUE' AND home_score > away_score,
+football,,0,q54,T4,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,1501,23,0,0,3.43,SELECT COUNT(*) FROM results WHERE neutral = 'TRUE' AND home_score > away_score,
+football,,0,q54,T4,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1576,23,0,0,3.69,SELECT COUNT(*) FROM results WHERE neutral = 'TRUE' AND home_score > away_score,
+football,,0,q55,T4,local,qwen2.5-coder-7b-instruct,baseline,0,nonexistent_table_or_column,239,127,0,0,10.78,"SELECT 
+  SUM(CASE WHEN home_score > away_score THEN 1 ELSE 0 END) + SUM(CASE WHEN away_score > home_score THEN 1 ELSE 0 END) AS total_matches,
+  SUM(CASE WHEN home_score = away_score THEN 1 ELSE 0 END) AS draws,
+  SUM(CASE WHEN (home_score > away_score AND team != home_team) OR (away_score > home_score AND team != away_team) THEN 1 ELSE 0 END) AS losses
+FROM results
+WHERE (home_team = 'Japan' OR away_team = 'Japan')",no such column: team
+football,,0,q55,T4,local,qwen2.5-coder-7b-instruct,sample_rows,0,nonexistent_table_or_column,680,94,0,0,8.65,"SELECT SUM(CASE WHEN winner = 'Japan' THEN 1 ELSE 0 END) AS wins,
+       SUM(CASE WHEN winner IS NULL AND (home_score = away_score OR ABS(home_score - away_score) = 1) THEN 1 ELSE 0 END) AS draws,
+       SUM(CASE WHEN winner != 'Japan' AND winner IS NOT NULL THEN 1 ELSE 0 END) AS losses
+FROM shootouts",no such column: home_score
+football,,0,q55,T4,local,qwen2.5-coder-7b-instruct,values_dump,0,nonexistent_table_or_column,1508,132,0,0,11.95,"SELECT 
+    SUM(CASE WHEN winner = 'Japan' THEN 1 ELSE 0 END) AS wins,
+    SUM(CASE WHEN home_team = 'Japan' AND home_score = away_score THEN 1 ELSE 0 END) + 
+    SUM(CASE WHEN away_team = 'Japan' AND away_score = home_score THEN 1 ELSE 0 END) AS draws,
+    SUM(CASE WHEN (home_team = 'Japan' AND away_score > home_score) OR (away_team = 'Japan' AND home_score > away_score) THEN 1 ELSE 0 END) AS losses
+FROM shootouts",no such column: home_score
+football,,0,q55,T4,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1646,175,0,0,15.68,"SELECT 
+    SUM(CASE WHEN home_team = 'Japan' AND home_score > away_score THEN 1 ELSE 0 END) + 
+    SUM(CASE WHEN away_team = 'Japan' AND away_score > home_score THEN 1 ELSE 0 END) AS wins,
+    SUM(CASE WHEN home_team = 'Japan' AND home_score = away_score THEN 1 ELSE 0 END) + 
+    SUM(CASE WHEN away_team = 'Japan' AND away_score = home_score THEN 1 ELSE 0 END) AS draws,
+    SUM(CASE WHEN home_team = 'Japan' AND home_score < away_score THEN 1 ELSE 0 END) + 
+    SUM(CASE WHEN away_team = 'Japan' AND away_score < home_score THEN 1 ELSE 0 END) AS losses
+FROM results",
+enterprise,,0,e01,E1,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,161,20,0,0,1.74,SELECT COUNT(cust_id) FROM customers WHERE cust_status = 'Active',
+enterprise,,0,e01,E1,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,564,17,0,0,1.85,SELECT COUNT(*) FROM customers WHERE cust_status = 'Active',
+enterprise,,0,e01,E1,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,454,21,0,0,2.04,SELECT COUNT(cust_id) FROM customers WHERE cust_status = 'ACTV',
+enterprise,,0,e01,E1,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1107,20,0,0,3.07,SELECT COUNT(cust_id) FROM customers WHERE cust_status = 'Active',
+enterprise,,0,e02,E1,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,159,19,0,0,2.19,SELECT COUNT(*) FROM customers WHERE cust_status = 'Dormant',
+enterprise,,0,e02,E1,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,562,19,0,0,2.4,SELECT COUNT(*) FROM customers WHERE cust_status = 'Dormant',
+enterprise,,0,e02,E1,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,452,21,0,0,2.03,SELECT COUNT(cust_id) FROM customers WHERE cust_status = 'DORM',
+enterprise,,0,e02,E1,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1100,21,0,0,2.8,SELECT COUNT(cust_id) FROM customers WHERE cust_status = 'DORM',
+enterprise,,0,e03,E1,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,162,21,0,0,1.76,SELECT COUNT(cust_id) FROM customers WHERE region_cd = 'Southeast',
+enterprise,,0,e03,E1,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,565,19,0,0,2.03,SELECT COUNT(*) FROM customers WHERE region_cd = 'R-SE',
+enterprise,,0,e03,E1,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,455,22,0,0,2.54,SELECT COUNT(cust_id) FROM customers WHERE region_cd = 'R-SE',
+enterprise,,0,e03,E1,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1103,22,0,0,3.17,SELECT COUNT(cust_id) FROM customers WHERE region_cd = 'R-SE',
+enterprise,,0,e04,E1,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,162,27,0,0,2.18,"SELECT COUNT(*) 
+FROM customers 
+WHERE cust_status = 'Active' AND segment_cd = 'Small Business'",
+enterprise,,0,e04,E1,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,565,25,0,0,2.47,SELECT COUNT(*) FROM customers WHERE cust_status = 'Active' AND segment_cd = 'SMB',
+enterprise,,0,e04,E1,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,455,26,0,0,2.38,SELECT COUNT(*) FROM customers WHERE cust_status = 'ACTV' AND segment_cd = 'SMB',
+enterprise,,0,e04,E1,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1108,29,0,0,3.74,SELECT COUNT(cust_id) FROM customers WHERE cust_status = 'ACTV' AND segment_cd = 'SMB',
+enterprise,,0,e05,E1,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,162,18,0,0,1.85,SELECT COUNT(*) FROM customers WHERE segment_cd = 'Private Banking',
+enterprise,,0,e05,E1,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,565,18,0,0,2.07,SELECT COUNT(*) FROM customers WHERE segment_cd = 'PRV',
+enterprise,,0,e05,E1,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,455,18,0,0,1.81,SELECT COUNT(*) FROM customers WHERE segment_cd = 'PRV',
+enterprise,,0,e05,E1,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1103,18,0,0,2.63,SELECT COUNT(*) FROM customers WHERE segment_cd = 'PRV',
+enterprise,,0,e06,E1,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,163,37,0,0,2.97,"SELECT COUNT(*) 
+FROM accounts 
+WHERE product_cd = 'CC' AND credit_limit > 100000 AND active_flag = 'Y'",
+enterprise,,0,e06,E1,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,566,27,0,0,2.92,"SELECT COUNT(*) 
+FROM accounts 
+WHERE product_cd = 'CC-P' AND active_flag = 'Y'",
+enterprise,,0,e06,E1,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,456,28,0,0,3.1,"SELECT COUNT(*) 
+FROM accounts 
+WHERE product_cd = 'CC-STD' AND active_flag = 'Y'",
+enterprise,,0,e06,E1,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1104,29,0,0,3.36,"SELECT COUNT(*) 
+FROM accounts 
+WHERE product_cd = 'CC-PLAT' AND active_flag = 'Y'",
+enterprise,,0,e07,E1,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,163,18,0,0,1.53,SELECT COUNT(*) FROM accounts WHERE product_cd = 'Personal Loan',
+enterprise,,0,e07,E1,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,566,20,0,0,2.07,SELECT COUNT(*) FROM accounts WHERE product_cd = 'PL-60',
+enterprise,,0,e07,E1,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,456,20,0,0,1.92,SELECT COUNT(*) FROM accounts WHERE product_cd = 'PL-36',
+enterprise,,0,e07,E1,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1104,20,0,0,3.09,SELECT COUNT(*) FROM accounts WHERE product_cd = 'PL-60',
+enterprise,,0,e08,E1,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,170,42,0,0,3.95,"SELECT COUNT(*) 
+FROM accounts 
+WHERE product_cd = 'PERS' AND open_dt LIKE '2024%' AND open_dt LIKE '%-01-01'",
+enterprise,,0,e08,E1,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,573,37,0,0,3.38,"SELECT COUNT(*) FROM accounts WHERE product_cd = 'PL-60' AND STRFTIME('%Y', open_dt) = '2024'",
+enterprise,,0,e08,E1,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,463,39,0,0,3.35,"SELECT COUNT(*) 
+FROM accounts 
+WHERE product_cd = 'PL-36' AND open_dt LIKE '2024%' AND active_flag = 'Y'",
+enterprise,,0,e08,E1,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1111,39,0,0,4.76,"SELECT COUNT(*) 
+FROM accounts 
+WHERE product_cd = 'PL-36' AND STRFTIME('%Y', open_dt) = '2024'",
+enterprise,,0,e09,E1,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,166,30,0,0,2.76,"SELECT COUNT(cust_id) FROM customers WHERE STRFTIME('%Y', onboard_dt) = '2023'",
+enterprise,,0,e09,E1,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,569,30,0,0,2.8,"SELECT COUNT(cust_id) FROM customers WHERE STRFTIME('%Y', onboard_dt) = '2023'",
+enterprise,,0,e09,E1,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,459,30,0,0,2.68,"SELECT COUNT(cust_id) FROM customers WHERE STRFTIME('%Y', onboard_dt) = '2023'",
+enterprise,,0,e09,E1,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1107,24,0,0,3.02,SELECT COUNT(cust_id) FROM customers WHERE onboard_dt LIKE '2023%',
+enterprise,,0,e10,E1,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,166,25,0,0,2.59,SELECT COUNT(*) FROM payments WHERE pmt_dt LIKE '2025-03-%',
+enterprise,,0,e10,E1,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,569,24,0,0,2.7,SELECT COUNT(*) FROM payments WHERE pmt_dt LIKE '202503%',
+enterprise,,0,e10,E1,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,459,25,0,0,2.37,SELECT COUNT(*) FROM payments WHERE pmt_dt LIKE '2025-03-%',
+enterprise,,0,e10,E1,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1107,24,0,0,3.07,SELECT COUNT(*) FROM payments WHERE pmt_dt LIKE '202503%',
+enterprise,,0,e11,E1,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,159,17,0,0,1.51,SELECT COUNT(*) FROM payments WHERE late_ind = 'Y',
+enterprise,,0,e11,E1,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,562,17,0,0,1.88,SELECT COUNT(*) FROM payments WHERE late_ind = '1',
+enterprise,,0,e11,E1,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,452,17,0,0,2.06,SELECT COUNT(*) FROM payments WHERE late_ind = '1',
+enterprise,,0,e11,E1,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1100,17,0,0,2.87,SELECT COUNT(*) FROM payments WHERE late_ind = '1',
+enterprise,,0,e12,E1,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,162,17,0,0,1.53,SELECT COUNT(*) FROM payments WHERE channel_cd = 'Phone',
+enterprise,,0,e12,E1,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,565,18,0,0,1.94,SELECT COUNT(*) FROM payments WHERE channel_cd = 'IVR',
+enterprise,,0,e12,E1,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,455,18,0,0,1.81,SELECT COUNT(*) FROM payments WHERE channel_cd = 'BRCH',
+enterprise,,0,e12,E1,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1103,18,0,0,2.61,SELECT COUNT(*) FROM payments WHERE channel_cd = 'BRCH',
+enterprise,,0,e13,E1,local,qwen2.5-coder-7b-instruct,baseline,0,nonexistent_table_or_column,168,53,2,0,4.68,"SELECT COUNT(*) 
+FROM payments 
+JOIN accounts ON payments.acct_id = accounts.acct_id 
+JOIN branches ON accounts.branch_id = branches.branch_id 
+WHERE strftime('%Y', payments.pmt_dt) = '2025'",no such column: accounts.branch_id
+enterprise,,0,e13,E1,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,571,50,1,0,4.83,"SELECT COUNT(*) FROM payments AS T1 JOIN accounts AS T2 ON T1.acct_id = T2.acct_id WHERE STRFTIME('%Y', T1.pmt_dt) = '2025'",
+enterprise,,0,e13,E1,local,qwen2.5-coder-7b-instruct,values_dump,0,nonexistent_table_or_column,461,68,2,0,5.47,"SELECT COUNT(*) FROM payments AS T1 
+JOIN accounts AS T2 ON T1.acct_id = T2.acct_id 
+JOIN branches AS T3 ON T2.branch_id = T3.branch_id 
+WHERE STRFTIME('%Y', T1.pmt_dt) = '2025'",no such column: T2.branch_id
+enterprise,,0,e13,E1,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1109,48,1,0,5.56,"SELECT COUNT(*) FROM payments AS T1 JOIN accounts AS T2 ON T1.acct_id = T2.acct_id WHERE strftime('%Y', T1.pmt_dt) = '2025'",
+enterprise,,0,e14,E1,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,167,31,0,0,2.74,"SELECT SUM(amount) 
+FROM payments 
+WHERE pmt_dt LIKE '2024%' AND channel_cd = 'Online'",
+enterprise,,0,e14,E1,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,570,29,0,0,2.75,SELECT SUM(amount) FROM payments WHERE pmt_dt LIKE '2024%' AND channel_cd = 'WEB',
+enterprise,,0,e14,E1,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,460,38,0,0,3.26,"SELECT SUM(amount) 
+FROM payments 
+WHERE channel_cd = 'WEB' AND STRFTIME('%Y', pmt_dt) = '2024'",
+enterprise,,0,e14,E1,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1108,31,0,0,3.91,"SELECT SUM(amount) 
+FROM payments 
+WHERE pmt_dt LIKE '2024%' AND channel_cd = 'WEB'",
+enterprise,,0,e15,E1,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,164,30,0,0,2.98,"SELECT SUM(credit_limit) 
+FROM accounts 
+WHERE product_cd = 'PLAT' AND active_flag = 'Y'",
+enterprise,,0,e15,E1,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,567,23,0,0,2.28,SELECT SUM(credit_limit) FROM accounts WHERE product_cd = 'PL-60',
+enterprise,,0,e15,E1,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,457,32,0,0,2.83,"SELECT SUM(credit_limit) 
+FROM accounts 
+WHERE product_cd = 'PL-36' AND active_flag = 'Y'",
+enterprise,,0,e15,E1,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1105,25,0,0,3.09,"SELECT SUM(credit_limit) 
+FROM accounts 
+WHERE product_cd = 'CC-PLAT'",
+enterprise,,0,e16,E1,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,161,24,0,0,2.14,SELECT COUNT(*) FROM accounts WHERE product_cd = 'AUTO' AND active_flag = 'N',
+enterprise,,0,e16,E1,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,564,27,0,0,3.12,SELECT COUNT(*) FROM accounts WHERE product_cd = 'AUTO-48' AND active_flag = 'N',
+enterprise,,0,e16,E1,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,454,27,0,0,2.58,SELECT COUNT(*) FROM accounts WHERE product_cd = 'AUTO-48' AND active_flag = 'N',
+enterprise,,0,e16,E1,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1102,29,0,0,3.44,"SELECT COUNT(*) 
+FROM accounts 
+WHERE product_cd = 'AUTO-48' AND active_flag = 'N'",
+enterprise,,0,e17,E1,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,162,20,0,0,1.72,SELECT COUNT(cust_id) FROM customers WHERE risk_band = 'C',
+enterprise,,0,e17,E1,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,565,17,0,0,1.87,SELECT COUNT(*) FROM customers WHERE risk_band = 'C',
+enterprise,,0,e17,E1,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,455,17,0,0,1.94,SELECT COUNT(*) FROM customers WHERE risk_band = 'C',
+enterprise,,0,e17,E1,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1103,20,0,0,3.09,SELECT COUNT(cust_id) FROM customers WHERE risk_band = 'C',
+enterprise,,0,e18,E1,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,162,30,0,0,2.61,"SELECT COUNT(cust_id) 
+FROM customers 
+WHERE region_cd = 'Midwest' AND cust_status = 'Pending'",
+enterprise,,0,e18,E1,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,565,29,0,0,2.79,SELECT COUNT(cust_id) FROM customers WHERE cust_status = 'PEND' AND region_cd = 'R-MW',
+enterprise,,0,e18,E1,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,455,29,0,0,2.61,SELECT COUNT(cust_id) FROM customers WHERE cust_status = 'PEND' AND region_cd = 'R-MW',
+enterprise,,0,e18,E1,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1103,29,0,0,3.55,SELECT COUNT(cust_id) FROM customers WHERE cust_status = 'PEND' AND region_cd = 'R-MW',
+enterprise,,0,e19,E1,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,172,49,0,0,4.64,SELECT COUNT(*) FROM payments WHERE channel_cd = 'Direct Debit' AND pmt_dt BETWEEN '2025-01-01' AND '2025-03-31',
+enterprise,,0,e19,E1,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,575,43,0,0,3.8,SELECT COUNT(*) FROM payments WHERE channel_cd = 'DD' AND pmt_dt BETWEEN '20250101' AND '20250331',
+enterprise,,0,e19,E1,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,465,33,0,0,2.91,SELECT COUNT(*) FROM payments WHERE channel_cd = 'BRCH' AND pmt_dt LIKE '2025-01-%',
+enterprise,,0,e19,E1,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1113,44,0,0,5.16,SELECT COUNT(*) FROM payments WHERE channel_cd = 'BRCH' AND pmt_dt BETWEEN '20250101' AND '20250331',
+enterprise,,0,e20,E1,local,qwen2.5-coder-7b-instruct,baseline,1,correct,161,66,1,0,5.5,"SELECT T2.region_cd 
+FROM customers AS T1 
+JOIN branches AS T2 ON T1.branch_id = T2.branch_id 
+WHERE T1.cust_status = 'Active' 
+GROUP BY T2.region_cd 
+ORDER BY COUNT(T1.cust_id) DESC 
+LIMIT 1",
+enterprise,,0,e20,E1,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,564,35,0,0,3.24,"SELECT region_cd 
+FROM customers 
+WHERE cust_status = 'Active' 
+GROUP BY region_cd 
+ORDER BY COUNT(*) DESC 
+LIMIT 1",
+enterprise,,0,e20,E1,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,454,39,0,0,3.53,"SELECT region_cd 
+FROM customers 
+WHERE cust_status IN ('ACTV', 'Active') 
+GROUP BY region_cd 
+ORDER BY COUNT(*) DESC 
+LIMIT 1",
+enterprise,,0,e20,E1,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1107,35,0,0,4.51,"SELECT region_cd 
+FROM customers 
+WHERE cust_status = 'Active' 
+GROUP BY region_cd 
+ORDER BY COUNT(*) DESC 
+LIMIT 1",
+enterprise,,0,e21,E2,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,166,44,1,1,3.52,"SELECT COUNT(*) 
+FROM accounts 
+JOIN customers ON accounts.cust_id = customers.cust_id 
+WHERE accounts.product_cd = 'HOEQLINE' AND customers.region_cd = 'NE'",
+enterprise,,0,e21,E2,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,569,44,1,1,3.84,"SELECT COUNT(*) 
+FROM accounts 
+JOIN customers ON accounts.cust_id = customers.cust_id 
+WHERE product_cd = 'HE-LINE' AND customers.region_cd = 'R-NE'",
+enterprise,,0,e21,E2,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,459,44,1,1,4.21,"SELECT COUNT(*) 
+FROM accounts 
+JOIN customers ON accounts.cust_id = customers.cust_id 
+WHERE accounts.product_cd = 'HELOC' AND customers.region_cd = 'R-NE'",
+enterprise,,0,e21,E2,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1107,43,1,1,4.82,"SELECT COUNT(*) 
+FROM accounts 
+JOIN customers ON accounts.cust_id = customers.cust_id 
+WHERE product_cd = 'HELOC' AND customers.region_cd = 'R-NE'",
+enterprise,,0,e22,E2,local,qwen2.5-coder-7b-instruct,baseline,1,correct,165,50,1,1,3.9,SELECT T1.branch_nm FROM branches AS T1 JOIN customers AS T2 ON T1.branch_id = T2.branch_id GROUP BY T1.branch_nm ORDER BY COUNT(T2.cust_id) DESC LIMIT 1,
+enterprise,,0,e22,E2,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,568,33,0,1,3.1,SELECT branch_nm FROM branches WHERE branch_id = (SELECT branch_id FROM customers GROUP BY branch_id ORDER BY COUNT(*) DESC LIMIT 1),
+enterprise,,0,e22,E2,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,458,50,1,1,5.19,SELECT T1.branch_nm FROM branches AS T1 JOIN customers AS T2 ON T1.branch_id = T2.branch_id GROUP BY T1.branch_nm ORDER BY COUNT(T2.cust_id) DESC LIMIT 1,
+enterprise,,0,e22,E2,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1106,36,0,1,4.0,SELECT branch_nm FROM branches WHERE branch_id = (SELECT branch_id FROM customers GROUP BY branch_id ORDER BY COUNT(cust_id) DESC LIMIT 1),
+enterprise,,0,e23,E2,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,168,73,2,2,5.63,"SELECT COUNT(*) 
+FROM payments 
+JOIN accounts ON payments.acct_id = accounts.acct_id 
+JOIN customers ON accounts.cust_id = customers.cust_id 
+WHERE customers.region_cd = 'Southeast' AND payments.late_ind = 'Y' AND strftime('%Y', payments.pmt_dt) = '2024'",
+enterprise,,0,e23,E2,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,571,86,3,2,7.95,"SELECT COUNT(*)
+FROM payments
+JOIN accounts ON payments.acct_id = accounts.acct_id
+JOIN customers ON accounts.cust_id = customers.cust_id
+JOIN branches ON customers.branch_id = branches.branch_id
+WHERE branches.region_cd LIKE 'R-%'
+AND STRFTIME('%Y', payments.pmt_dt) = '2024'
+AND payments.late_ind = '1'",
+enterprise,,0,e23,E2,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,461,69,2,2,5.56,"SELECT COUNT(*)
+FROM payments
+JOIN accounts ON payments.acct_id = accounts.acct_id
+JOIN customers ON accounts.cust_id = customers.cust_id
+WHERE customers.region_cd = 'R-SE' AND payments.pmt_dt LIKE '2024%' AND payments.late_ind = '1'",
+enterprise,,0,e23,E2,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1109,74,2,2,7.74,"SELECT COUNT(*) 
+FROM payments 
+JOIN accounts ON payments.acct_id = accounts.acct_id 
+JOIN customers ON accounts.cust_id = customers.cust_id 
+WHERE customers.region_cd = 'R-SE' AND strftime('%Y', payments.pmt_dt) = '2024' AND payments.late_ind = '1'",
+enterprise,,0,e24,E2,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,163,41,0,1,3.26,"SELECT COUNT(DISTINCT cust_id) 
+FROM accounts 
+WHERE active_flag = 'Y' 
+GROUP BY cust_id 
+HAVING COUNT(acct_id) > 1",
+enterprise,,0,e24,E2,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,566,51,0,1,4.38,"SELECT COUNT(cust_id) 
+FROM (
+    SELECT cust_id 
+    FROM accounts 
+    WHERE active_flag = 'Y' 
+    GROUP BY cust_id 
+    HAVING COUNT(acct_id) > 1
+)",
+enterprise,,0,e24,E2,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,456,41,0,1,4.3,"SELECT COUNT(DISTINCT cust_id) 
+FROM accounts 
+WHERE active_flag = 'Y' 
+GROUP BY cust_id 
+HAVING COUNT(acct_id) > 1",
+enterprise,,0,e24,E2,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1109,42,0,1,4.38,"SELECT COUNT(cust_id) FROM (
+    SELECT cust_id FROM accounts WHERE active_flag = 'Y' GROUP BY cust_id HAVING COUNT(acct_id) > 1
+)",
+enterprise,,0,e25,E2,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,166,70,1,0,5.44,"SELECT COUNT(DISTINCT c.cust_id)
+FROM customers c
+JOIN accounts a ON c.cust_id = a.cust_id
+WHERE a.product_cd IN ('CREDIT CARD', 'PERSONAL LOAN')
+GROUP BY c.cust_id
+HAVING COUNT(DISTINCT a.product_cd) = 2",
+enterprise,,0,e25,E2,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,569,70,1,0,6.82,"SELECT COUNT(DISTINCT c.cust_id)
+FROM customers c
+JOIN accounts a ON c.cust_id = a.cust_id
+WHERE a.product_cd IN ('CC-STD', 'PL-60')
+GROUP BY c.cust_id
+HAVING COUNT(DISTINCT a.product_cd) > 1",
+enterprise,,0,e25,E2,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,459,94,1,0,7.46,"SELECT COUNT(DISTINCT c.cust_id)
+FROM customers c
+JOIN accounts a ON c.cust_id = a.cust_id
+WHERE a.product_cd IN ('CC-STD', 'CC-PLAT') AND EXISTS (
+    SELECT 1
+    FROM accounts a2
+    WHERE a2.cust_id = c.cust_id AND a2.product_cd IN ('PL-36', 'PL-60')
+)",
+enterprise,,0,e25,E2,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1107,63,0,0,6.75,"SELECT COUNT(DISTINCT cust_id)
+FROM accounts
+WHERE product_cd IN ('CC-STD', 'CC-PLAT') AND cust_id IN (
+    SELECT cust_id
+    FROM accounts
+    WHERE product_cd IN ('PL-60', 'PL-36')
+)",
+enterprise,,0,e26,E2,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,167,62,2,2,4.85,"SELECT SUM(p.amount) 
+FROM payments p 
+JOIN accounts a ON p.acct_id = a.acct_id 
+JOIN customers c ON a.cust_id = c.cust_id 
+WHERE p.channel_cd = 'Direct Debit' AND c.segment_cd = 'Private Banking'",
+enterprise,,0,e26,E2,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,570,54,2,2,4.88,"SELECT SUM(amount) 
+FROM payments 
+JOIN accounts ON payments.acct_id = accounts.acct_id 
+JOIN customers ON accounts.cust_id = customers.cust_id 
+WHERE channel_cd = 'DD' AND segment_cd = 'PRV'",
+enterprise,,0,e26,E2,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,460,61,2,2,5.57,"SELECT SUM(p.amount) 
+FROM payments p 
+JOIN accounts a ON p.acct_id = a.acct_id 
+JOIN customers c ON a.cust_id = c.cust_id 
+WHERE p.channel_cd = 'BRCH' AND c.segment_cd = 'PRV'",
+enterprise,,0,e26,E2,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1108,61,2,2,5.76,"SELECT SUM(p.amount) 
+FROM payments p 
+JOIN accounts a ON p.acct_id = a.acct_id 
+JOIN customers c ON a.cust_id = c.cust_id 
+WHERE p.channel_cd = 'BRCH' AND c.segment_cd = 'PRV'",
+enterprise,,0,e27,E2,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,165,44,0,1,3.98,"SELECT COUNT(cust_id) 
+FROM customers 
+WHERE branch_id = (SELECT branch_id FROM branches WHERE branch_nm = 'Atlanta Peachtree') 
+AND cust_status = 'Dormant'",
+enterprise,,0,e27,E2,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,568,42,1,1,4.09,"SELECT COUNT(*) 
+FROM customers 
+JOIN branches ON customers.branch_id = branches.branch_id 
+WHERE branches.branch_nm = 'ATL Peachtree' AND cust_status = 'DORM'",
+enterprise,,0,e27,E2,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,458,41,0,1,3.58,"SELECT COUNT(*) 
+FROM customers 
+WHERE branch_id = (SELECT branch_id FROM branches WHERE branch_nm = 'ATL Peachtree') 
+AND cust_status = 'DORM'",
+enterprise,,0,e27,E2,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1113,44,0,1,4.49,"SELECT COUNT(cust_id) 
+FROM customers 
+WHERE branch_id = (SELECT branch_id FROM branches WHERE branch_nm = 'ATL Peachtree') 
+AND cust_status = 'DORM'",
+enterprise,,0,e28,E2,local,qwen2.5-coder-7b-instruct,baseline,1,correct,162,25,0,0,2.53,SELECT COUNT(cust_id) FROM customers WHERE cust_id NOT IN (SELECT cust_id FROM accounts),
+enterprise,,0,e28,E2,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,565,25,0,0,2.78,SELECT COUNT(cust_id) FROM customers WHERE cust_id NOT IN (SELECT cust_id FROM accounts),
+enterprise,,0,e28,E2,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,455,25,0,0,2.31,SELECT COUNT(cust_id) FROM customers WHERE cust_id NOT IN (SELECT cust_id FROM accounts),
+enterprise,,0,e28,E2,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1103,25,0,0,3.15,SELECT COUNT(cust_id) FROM customers WHERE cust_id NOT IN (SELECT cust_id FROM accounts),
+enterprise,,0,e29,E2,local,qwen2.5-coder-7b-instruct,baseline,1,correct,165,36,0,0,2.92,"SELECT product_cd 
+FROM accounts 
+WHERE active_flag = 'Y' 
+GROUP BY product_cd 
+ORDER BY SUM(balance) DESC 
+LIMIT 1",
+enterprise,,0,e29,E2,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,568,41,0,0,4.4,"SELECT product_cd, SUM(balance) AS total_balance
+FROM accounts
+WHERE active_flag = 'Y'
+GROUP BY product_cd
+ORDER BY total_balance DESC
+LIMIT 1",
+enterprise,,0,e29,E2,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,458,36,0,0,3.17,"SELECT product_cd 
+FROM accounts 
+WHERE active_flag = 'Y' 
+GROUP BY product_cd 
+ORDER BY SUM(balance) DESC 
+LIMIT 1",
+enterprise,,0,e29,E2,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1106,41,0,0,4.29,"SELECT product_cd, SUM(balance) AS total_balance
+FROM accounts
+WHERE active_flag = 'Y'
+GROUP BY product_cd
+ORDER BY total_balance DESC
+LIMIT 1",
+enterprise,,0,e30,E2,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,165,51,1,1,4.22,"SELECT COUNT(*) 
+FROM payments 
+JOIN accounts ON payments.acct_id = accounts.acct_id 
+WHERE accounts.product_cd = 'PLAT' AND payments.late_ind = 'Y' AND payments.channel_cd = 'PHONE'",
+enterprise,,0,e30,E2,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,568,54,1,1,5.17,"SELECT COUNT(*) 
+FROM payments 
+JOIN accounts ON payments.acct_id = accounts.acct_id 
+WHERE accounts.product_cd = 'PL-60' AND payments.channel_cd = 'PHN' AND payments.late_ind = 'Y'",
+enterprise,,0,e30,E2,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,458,54,1,1,4.53,"SELECT COUNT(*) 
+FROM accounts 
+JOIN payments ON accounts.acct_id = payments.acct_id 
+WHERE accounts.product_cd = 'PL-36' AND payments.channel_cd = 'IVR' AND payments.late_ind = '1'",
+enterprise,,0,e30,E2,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1106,54,1,1,5.74,"SELECT COUNT(*) 
+FROM payments 
+JOIN accounts ON payments.acct_id = accounts.acct_id 
+WHERE accounts.product_cd = 'CC-PLAT' AND payments.channel_cd = 'IVR' AND payments.late_ind = '1'",
+insurance,,0,i01,I1,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,166,18,0,0,1.84,SELECT COUNT(*) FROM policies WHERE pol_status = 'In Force',
+insurance,,0,i01,I1,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,626,18,0,0,1.98,SELECT COUNT(*) FROM policies WHERE pol_status = 'LAP',
+insurance,,0,i01,I1,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,479,18,0,0,1.8,SELECT COUNT(*) FROM policies WHERE pol_status = 'In Force',
+insurance,,0,i01,I1,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1473,18,0,0,3.04,SELECT COUNT(*) FROM policies WHERE pol_status = 'In Force',
+insurance,,0,i02,I1,local,qwen2.5-coder-7b-instruct,baseline,1,correct,166,17,0,0,1.47,SELECT COUNT(*) FROM policies WHERE lob_cd = 'HO',
+insurance,,0,i02,I1,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,626,17,0,0,1.9,SELECT COUNT(*) FROM policies WHERE lob_cd = 'HO',
+insurance,,0,i02,I1,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,479,17,0,0,2.06,SELECT COUNT(*) FROM policies WHERE lob_cd = 'HO',
+insurance,,0,i02,I1,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1457,17,0,0,3.22,SELECT COUNT(*) FROM policies WHERE lob_cd = 'HO',
+insurance,,0,i03,I1,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,166,24,0,0,1.98,SELECT COUNT(*) FROM policies WHERE lob_cd = 'P' AND pol_status = 'C',
+insurance,,0,i03,I1,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,626,24,0,0,2.43,SELECT COUNT(*) FROM policies WHERE pol_status = 'C' AND lob_cd = 'PA',
+insurance,,0,i03,I1,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,479,25,0,0,2.33,SELECT COUNT(*) FROM policies WHERE lob_cd = 'PA' AND pol_status = 'CNX',
+insurance,,0,i03,I1,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1457,18,0,0,3.14,SELECT COUNT(*) FROM policies WHERE pol_status = 'CNX',
+insurance,,0,i04,I1,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,165,18,0,0,1.88,SELECT COUNT(*) FROM policies WHERE pol_status = 'Lapsed',
+insurance,,0,i04,I1,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,625,18,0,0,2.28,SELECT COUNT(*) FROM policies WHERE pol_status = 'LAP',
+insurance,,0,i04,I1,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,478,18,0,0,1.81,SELECT COUNT(*) FROM policies WHERE pol_status = 'LAP',
+insurance,,0,i04,I1,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1456,18,0,0,2.97,SELECT COUNT(*) FROM policies WHERE pol_status = 'LAP',
+insurance,,0,i05,I1,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,167,18,0,0,1.58,SELECT COUNT(*) FROM claims WHERE cause_cd = 'WATER',
+insurance,,0,i05,I1,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,627,18,0,0,1.96,SELECT COUNT(*) FROM claims WHERE cause_cd = 'WATER',
+insurance,,0,i05,I1,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,480,18,0,0,1.98,SELECT COUNT(*) FROM claims WHERE cause_cd = 'WTR',
+insurance,,0,i05,I1,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1458,18,0,0,3.37,SELECT COUNT(*) FROM claims WHERE cause_cd = 'WTR',
+insurance,,0,i06,I1,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,171,34,0,0,2.75,"SELECT COUNT(*) FROM claims WHERE cause_cd = 'H' AND STRFTIME('%Y', rpt_dt) = '2024'",
+insurance,,0,i06,I1,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,631,35,0,0,3.2,"SELECT COUNT(*) FROM claims WHERE cause_cd = 'HAILE' AND STRFTIME('%Y', rpt_dt) = '2024'",
+insurance,,0,i06,I1,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,484,35,0,0,3.07,"SELECT COUNT(*) FROM claims WHERE cause_cd = 'HAIL' AND STRFTIME('%Y', rpt_dt) = '2024'",
+insurance,,0,i06,I1,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1468,29,0,0,4.34,SELECT COUNT(*) FROM claims WHERE cause_cd = 'HAIL' AND rpt_dt LIKE '2024%',
+insurance,,0,i07,I1,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,165,18,0,0,1.75,SELECT COUNT(*) FROM claims WHERE clm_status = 'Open',
+insurance,,0,i07,I1,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,625,18,0,0,1.97,SELECT COUNT(*) FROM claims WHERE clm_status = 'O',
+insurance,,0,i07,I1,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,478,18,0,0,1.83,SELECT COUNT(*) FROM claims WHERE clm_status = 'OPEN',
+insurance,,0,i07,I1,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1461,18,0,0,2.99,SELECT COUNT(*) FROM claims WHERE clm_status = 'OPEN',
+insurance,,0,i08,I1,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,164,18,0,0,1.55,SELECT COUNT(*) FROM claims WHERE clm_status = 'Denied',
+insurance,,0,i08,I1,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,624,18,0,0,2.34,SELECT COUNT(*) FROM claims WHERE clm_status = 'D',
+insurance,,0,i08,I1,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,477,18,0,0,2.25,SELECT COUNT(*) FROM claims WHERE clm_status = 'DEN',
+insurance,,0,i08,I1,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1455,18,0,0,3.12,SELECT COUNT(*) FROM claims WHERE clm_status = 'DEN',
+insurance,,0,i09,I1,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,167,17,0,0,1.49,SELECT COUNT(*) FROM claims WHERE fraud_ind = 'Y',
+insurance,,0,i09,I1,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,627,17,0,0,1.9,SELECT COUNT(*) FROM claims WHERE fraud_ind = 'F',
+insurance,,0,i09,I1,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,480,17,0,0,1.79,SELECT COUNT(*) FROM claims WHERE fraud_ind = 'F',
+insurance,,0,i09,I1,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1458,17,0,0,3.15,SELECT COUNT(*) FROM claims WHERE fraud_ind = 'T',
+insurance,,0,i10,I1,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,168,17,0,0,1.8,SELECT COUNT(*) FROM claims WHERE cause_cd = 'CAT',
+insurance,,0,i10,I1,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,628,17,0,0,2.16,SELECT COUNT(*) FROM claims WHERE cause_cd = 'CAT',
+insurance,,0,i10,I1,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,481,46,0,0,3.86,"SELECT COUNT(*) FROM claims WHERE cause_cd IN ('COLL', 'FIRE', 'GLASS', 'HAIL', 'LIAB', 'THFT', 'WIND', 'WTR')",
+insurance,,0,i10,I1,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1459,35,0,0,4.36,"SELECT COUNT(*) FROM claims WHERE cause_cd IN ('CAT24-HL', 'CAT25-WS', 'CAT24-HU')",
+insurance,,0,i11,I1,local,qwen2.5-coder-7b-instruct,baseline,0,sql_error,171,31,0,0,3.07,SELECT COUNT(*) FROM claims WHERE cause_cd = 'HURricane' AND YEAR(loss_dt) = 2024,no such function: YEAR
+insurance,,0,i11,I1,local,qwen2.5-coder-7b-instruct,sample_rows,0,sql_error,631,30,0,0,3.35,SELECT COUNT(*) FROM claims WHERE cause_cd = 'HUR' AND YEAR(loss_dt) = 2024,no such function: YEAR
+insurance,,0,i11,I1,local,qwen2.5-coder-7b-instruct,values_dump,0,sql_error,484,30,0,0,2.77,SELECT COUNT(*) FROM claims WHERE cause_cd = 'HAIL' AND YEAR(loss_dt) = 2024,no such function: YEAR
+insurance,,0,i11,I1,local,qwen2.5-coder-7b-instruct,grounded,0,sql_error,1462,30,0,0,3.93,SELECT COUNT(*) FROM claims WHERE cause_cd = 'HAIL' AND YEAR(loss_dt) = 2024,no such function: YEAR
+insurance,,0,i12,I1,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,172,33,0,0,2.92,SELECT SUM(paid_cents) / 100 AS total_paid_dollars FROM claims WHERE cause_cd = 'FIRE',
+insurance,,0,i12,I1,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,632,33,0,0,3.86,SELECT SUM(paid_cents) / 100 AS total_paid_dollars FROM claims WHERE cause_cd = 'FIRE',
+insurance,,0,i12,I1,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,485,35,0,0,3.13,"SELECT SUM(paid_cents) / 100 AS total_paid_dollars
+FROM claims
+WHERE cause_cd = 'FIRE'",
+insurance,,0,i12,I1,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1469,33,0,0,4.16,SELECT SUM(paid_cents) / 100 AS total_paid_dollars FROM claims WHERE cause_cd = 'FIRE',
+insurance,,0,i13,I1,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,170,24,0,0,2.05,SELECT COUNT(*) FROM claims WHERE loss_dt LIKE '2025-03-%',
+insurance,,0,i13,I1,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,630,25,0,0,3.02,SELECT COUNT(*) FROM claims WHERE loss_dt LIKE '15-MAR-2025',
+insurance,,0,i13,I1,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,483,24,0,0,2.67,SELECT COUNT(*) FROM claims WHERE loss_dt LIKE '2025-03-%',
+insurance,,0,i13,I1,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1461,25,0,0,3.53,SELECT COUNT(*) FROM claims WHERE loss_dt LIKE '15-MAR-2025',
+insurance,,0,i14,I1,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,170,27,0,0,2.23,"SELECT COUNT(*) FROM policies WHERE STRFTIME('%Y', eff_dt) = '2023'",
+insurance,,0,i14,I1,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,630,27,0,0,2.63,"SELECT COUNT(*) FROM policies WHERE STRFTIME('%Y', eff_dt) = '2023'",
+insurance,,0,i14,I1,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,483,27,0,0,3.01,"SELECT COUNT(*) FROM policies WHERE STRFTIME('%Y', eff_dt) = '2023'",
+insurance,,0,i14,I1,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1461,178,0,0,15.86,SELECT COUNT(*) FROM policies WHERE eff_dt LIKE '01-01-23' OR eff_dt LIKE '01-02-23' OR eff_dt LIKE '01-03-23' OR eff_dt LIKE '01-04-23' OR eff_dt LIKE '01-05-23' OR eff_dt LIKE '01-06-23' OR eff_dt LIKE '01-07-23' OR eff_dt LIKE '01-08-23' OR eff_dt LIKE '01-09-23' OR eff_dt LIKE '01-10-23' OR eff_dt LIKE '01-11-23' OR eff_dt LIKE '01-12-23',
+insurance,,0,i15,I1,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,174,43,0,0,3.61,"SELECT SUM(annual_prem_cents / 100) AS total_annual_premium
+FROM policies
+WHERE lob_cd = 'BO' AND pol_status = 'I'",
+insurance,,0,i15,I1,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,634,49,0,0,4.34,"SELECT SUM(annual_prem_cents) / 100 AS total_annual_prem_dollars
+FROM policies
+WHERE pol_status = 'IN-FORCE' AND lob_cd = 'BO'",
+insurance,,0,i15,I1,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,487,48,0,0,4.45,"SELECT SUM(annual_prem_cents / 100) AS total_annual_prem_dollars
+FROM policies
+WHERE pol_status = 'In Force' AND lob_cd = 'BOP'",
+insurance,,0,i15,I1,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1481,40,0,0,4.87,"SELECT SUM(annual_prem_cents / 100) AS total_annual_prem_dollars
+FROM policies
+WHERE pol_status = 'In Force'",
+insurance,,0,i16,I1,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,168,19,0,0,1.62,SELECT COUNT(holder_id) FROM holders WHERE tier_cd = 'Gold',
+insurance,,0,i16,I1,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,628,20,0,0,2.14,SELECT COUNT(holder_id) FROM holders WHERE tier_cd = 'GOLD',
+insurance,,0,i16,I1,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,481,20,0,0,1.99,SELECT COUNT(holder_id) FROM holders WHERE tier_cd = 'GLD',
+insurance,,0,i16,I1,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1459,20,0,0,3.62,SELECT COUNT(holder_id) FROM holders WHERE tier_cd = 'GLD',
+insurance,,0,i17,I1,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,169,30,0,0,3.1,"SELECT COUNT(holder_id) 
+FROM holders 
+WHERE segment_cd = 'Small Business' AND terr_cd = 'Southeast'",
+insurance,,0,i17,I1,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,629,29,0,0,2.86,SELECT COUNT(holder_id) FROM holders WHERE tier_cd = 'SB' AND terr_cd = 'SE-01',
+insurance,,0,i17,I1,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,482,37,0,0,3.24,"SELECT COUNT(holder_id) 
+FROM holders 
+WHERE segment_cd = 'SB' AND terr_cd IN ('SE-01', 'SE-02')",
+insurance,,0,i17,I1,local,qwen2.5-coder-7b-instruct,grounded,0,nonexistent_table_or_column,1460,38,0,0,4.81,"SELECT COUNT(holder_id) 
+FROM holders 
+WHERE segement_cd = 'SB' AND terr_cd IN ('SE-01', 'SE-02')",no such column: segement_cd
+insurance,,0,i18,I1,local,qwen2.5-coder-7b-instruct,baseline,1,correct,167,23,0,0,2.42,SELECT cause_cd FROM claims GROUP BY cause_cd ORDER BY COUNT(*) DESC LIMIT 1,
+insurance,,0,i18,I1,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,627,23,0,0,2.35,SELECT cause_cd FROM claims GROUP BY cause_cd ORDER BY COUNT(*) DESC LIMIT 1,
+insurance,,0,i18,I1,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,480,23,0,0,2.19,SELECT cause_cd FROM claims GROUP BY cause_cd ORDER BY COUNT(*) DESC LIMIT 1,
+insurance,,0,i18,I1,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1458,23,0,0,3.35,SELECT cause_cd FROM claims GROUP BY cause_cd ORDER BY COUNT(*) DESC LIMIT 1,
+insurance,,0,i19,I1,local,qwen2.5-coder-7b-instruct,baseline,1,correct,174,39,0,0,3.31,SELECT COUNT(*) FROM claims WHERE rpt_dt BETWEEN '2025-01-01' AND '2025-03-31',
+insurance,,0,i19,I1,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,634,39,0,0,4.34,SELECT COUNT(*) FROM claims WHERE rpt_dt BETWEEN '2025-01-01' AND '2025-03-31',
+insurance,,0,i19,I1,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,487,39,0,0,3.41,SELECT COUNT(*) FROM claims WHERE rpt_dt BETWEEN '2025-01-01' AND '2025-03-31',
+insurance,,0,i19,I1,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1465,39,0,0,4.58,SELECT COUNT(*) FROM claims WHERE rpt_dt BETWEEN '2025-01-01' AND '2025-03-31',
+insurance,,0,i20,I1,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,166,26,0,0,2.38,SELECT COUNT(*) FROM claims WHERE clm_status = 'Open' AND cause_cd = 'Theft',
+insurance,,0,i20,I1,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,626,26,0,0,3.08,SELECT COUNT(*) FROM claims WHERE clm_status = 'O' AND cause_cd = 'THEFT',
+insurance,,0,i20,I1,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,479,26,0,0,2.44,SELECT COUNT(*) FROM claims WHERE clm_status = 'OPEN' AND cause_cd = 'THFT',
+insurance,,0,i20,I1,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1474,26,0,0,3.65,SELECT COUNT(*) FROM claims WHERE clm_status = 'OPEN' AND cause_cd = 'THFT',
+insurance,,0,i21,I2,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,171,44,1,1,3.48,"SELECT COUNT(*) 
+FROM claims c 
+JOIN adjusters a ON c.adj_id = a.adj_id 
+WHERE c.clm_status = 'Open' AND a.team_cd = 'Special Investigations'",
+insurance,,0,i21,I2,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,631,41,1,1,4.5,"SELECT COUNT(*) 
+FROM claims 
+JOIN adjusters ON claims.adj_id = adjusters.adj_id 
+WHERE clm_status = 'O' AND team_cd = 'SIU'",
+insurance,,0,i21,I2,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,484,44,1,1,3.77,"SELECT COUNT(*) 
+FROM claims 
+JOIN adjusters ON claims.adj_id = adjusters.adj_id 
+WHERE claims.clm_status = 'OPEN' AND adjusters.team_cd = 'SIU'",
+insurance,,0,i21,I2,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1467,44,1,1,4.93,"SELECT COUNT(*) 
+FROM claims 
+JOIN adjusters ON claims.adj_id = adjusters.adj_id 
+WHERE claims.clm_status = 'OPEN' AND adjusters.team_cd = 'SIU'",
+insurance,,0,i22,I2,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,174,56,1,1,5.15,SELECT T1.adj_nm FROM adjusters AS T1 JOIN claims AS T2 ON T1.adj_id = T2.adj_id WHERE T2.clm_status = 'Closed' GROUP BY T1.adj_nm ORDER BY COUNT(*) DESC LIMIT 1,
+insurance,,0,i22,I2,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,634,56,1,1,5.05,SELECT T1.adj_nm FROM adjusters AS T1 JOIN claims AS T2 ON T1.adj_id = T2.adj_id WHERE T2.clm_status = 'C' GROUP BY T1.adj_id ORDER BY COUNT(*) DESC LIMIT 1,
+insurance,,0,i22,I2,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,487,67,1,1,5.45,"SELECT T1.adj_nm 
+FROM adjusters AS T1 
+JOIN claims AS T2 ON T1.adj_id = T2.adj_id 
+WHERE T2.clm_status = 'C' 
+GROUP BY T1.adj_nm 
+ORDER BY COUNT(T2.claim_no) DESC 
+LIMIT 1",
+insurance,,0,i22,I2,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1465,59,1,1,6.79,"SELECT T1.adj_nm FROM adjusters AS T1 JOIN claims AS T2 ON T1.adj_id = T2.adj_id WHERE T2.clm_status IN ('C', 'O') GROUP BY T1.adj_nm ORDER BY COUNT(*) DESC LIMIT 1",
+insurance,,0,i23,I2,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,169,38,1,1,3.04,"SELECT COUNT(*) 
+FROM claims 
+JOIN policies ON claims.pol_no = policies.pol_no 
+WHERE cause_cd = 'WATER' AND lob_cd = 'COND'",
+insurance,,0,i23,I2,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,629,42,1,1,3.79,"SELECT COUNT(*) 
+FROM claims 
+JOIN policies ON claims.pol_no = policies.pol_no 
+WHERE claims.cause_cd = 'WATER' AND policies.lob_cd = 'COND'",
+insurance,,0,i23,I2,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,482,42,1,1,4.35,"SELECT COUNT(*) 
+FROM claims 
+JOIN policies ON claims.pol_no = policies.pol_no 
+WHERE claims.cause_cd = 'WTR' AND policies.lob_cd = 'CO'",
+insurance,,0,i23,I2,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1460,38,1,1,4.53,"SELECT COUNT(*) 
+FROM claims 
+JOIN policies ON claims.pol_no = policies.pol_no 
+WHERE cause_cd = 'WTR' AND lob_cd = 'CO'",
+insurance,,0,i24,I2,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,174,64,1,2,4.97,"SELECT SUM(paid_cents / 100) AS total_paid_dollars
+FROM claims
+JOIN adjusters ON claims.adj_id = adjusters.adj_id
+WHERE cause_cd = 'A' AND clm_status = 'P' AND team_cd LIKE '%Southeast%'",
+insurance,,0,i24,I2,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,634,70,2,2,6.94,"SELECT SUM(paid_cents / 100) AS total_paid_dollars
+FROM claims
+JOIN policies ON claims.pol_no = policies.pol_no
+JOIN holders ON policies.holder_id = holders.holder_id
+WHERE claims.cat_cd = 'COLL' AND holders.terr_cd LIKE '%SE%'",
+insurance,,0,i24,I2,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,487,71,2,2,5.81,"SELECT SUM(paid_cents / 100) AS total_paid_dollars
+FROM claims
+JOIN policies ON claims.pol_no = policies.pol_no
+JOIN holders ON policies.holder_id = holders.holder_id
+WHERE claims.cause_cd = 'COLL' AND holders.terr_cd LIKE '%SE-%'",
+insurance,,0,i24,I2,local,qwen2.5-coder-7b-instruct,grounded,0,nonexistent_table_or_column,1465,75,2,2,8.22,"SELECT SUM(paid_cents / 100) AS total_paid_dollars
+FROM claims
+JOIN policies ON claims.pol_no = policies.pol_no
+JOIN holders ON policies.holder_id = holders.holder_id
+WHERE causes_cd = 'COLL' AND terr_cd IN ('SE-01', 'SE-02')",no such column: causes_cd
+insurance,,0,i25,I2,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,171,55,2,2,4.33,"SELECT COUNT(DISTINCT h.holder_id) 
+FROM holders h 
+JOIN policies p ON h.holder_id = p.holder_id 
+JOIN claims c ON p.pol_no = c.pol_no 
+WHERE h.tier_cd = 'Gold'",
+insurance,,0,i25,I2,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,631,56,2,2,4.84,"SELECT COUNT(DISTINCT h.holder_id) 
+FROM holders h 
+JOIN policies p ON h.holder_id = p.holder_id 
+JOIN claims c ON p.pol_no = c.pol_no 
+WHERE h.tier_cd = 'GOLD'",
+insurance,,0,i25,I2,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,484,56,2,2,5.51,"SELECT COUNT(DISTINCT h.holder_id) 
+FROM holders h 
+JOIN policies p ON h.holder_id = p.holder_id 
+JOIN claims c ON p.pol_no = c.pol_no 
+WHERE h.tier_cd = 'GLD'",
+insurance,,0,i25,I2,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1462,56,2,2,5.81,"SELECT COUNT(DISTINCT h.holder_id) 
+FROM holders h 
+JOIN policies p ON h.holder_id = p.holder_id 
+JOIN claims c ON p.pol_no = c.pol_no 
+WHERE h.tier_cd = 'GLD'",
+insurance,,0,i26,I2,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,169,29,0,0,2.38,SELECT COUNT(*) FROM policies WHERE pol_no NOT IN (SELECT pol_no FROM claims WHERE clm_status = 'Open'),
+insurance,,0,i26,I2,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,629,29,0,0,3.34,SELECT COUNT(*) FROM policies WHERE pol_no NOT IN (SELECT pol_no FROM claims WHERE clm_status = 'O'),
+insurance,,0,i26,I2,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,482,32,0,0,3.18,"SELECT COUNT(*) 
+FROM policies 
+WHERE pol_status = 'In Force' AND pol_no NOT IN (SELECT pol_no FROM claims)",
+insurance,,0,i26,I2,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1476,32,0,0,4.11,"SELECT COUNT(*) 
+FROM policies 
+WHERE pol_status = 'In Force' AND pol_no NOT IN (SELECT pol_no FROM claims)",
+insurance,,0,i27,I2,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,176,62,1,1,5.08,"SELECT AVG(paid_cents / 100) AS avg_paid_dollars
+FROM claims
+JOIN policies ON claims.pol_no = policies.pol_no
+WHERE clm_status = 'Closed' AND cause_cd = 'Hail' AND lob_cd = 'Homeowners'",
+insurance,,0,i27,I2,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,636,61,1,1,5.88,"SELECT AVG(paid_cents / 100) AS avg_paid_dollars
+FROM claims
+JOIN policies ON claims.pol_no = policies.pol_no
+WHERE clm_status = 'C' AND cause_cd = 'HAIL' AND lob_cd = 'HO'",
+insurance,,0,i27,I2,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,489,72,1,1,5.86,"SELECT AVG(paid_cents / 100) AS avg_paid_dollars
+FROM claims
+JOIN policies ON claims.pol_no = policies.pol_no
+WHERE claims.clm_status IN ('C', 'CLOSED') 
+AND claims.cause_cd = 'HAIL' 
+AND policies.lob_cd = 'HO'",
+insurance,,0,i27,I2,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1473,57,1,1,6.86,"SELECT AVG(paid_cents / 100) AS avg_paid_dollars
+FROM claims
+JOIN policies ON claims.pol_no = policies.pol_no
+WHERE cause_cd = 'HAIL' AND clm_status IN ('C', 'O')",
+insurance,,0,i28,I2,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,173,42,1,2,3.38,"SELECT COUNT(*) 
+FROM claims 
+JOIN policies ON claims.pol_no = policies.pol_no 
+WHERE claims.fraud_ind = 'Y' AND policies.lob_cd = 'SMB'",
+insurance,,0,i28,I2,local,qwen2.5-coder-7b-instruct,sample_rows,0,wrong_result,633,54,2,2,4.7,"SELECT COUNT(*) 
+FROM claims 
+JOIN policies ON claims.pol_no = policies.pol_no 
+JOIN holders ON policies.holder_id = holders.holder_id 
+WHERE claims.fraud_ind = 'F' AND holders.tier_cd = 'SB'",
+insurance,,0,i28,I2,local,qwen2.5-coder-7b-instruct,values_dump,0,wrong_result,486,53,2,2,5.4,"SELECT COUNT(*) 
+FROM claims 
+JOIN policies ON claims.pol_no = policies.pol_no 
+JOIN holders ON policies.holder_id = holders.holder_id 
+WHERE claims.fraud_ind = 'F' AND holders.segment_cd = 'SB'",
+insurance,,0,i28,I2,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1464,56,2,2,5.82,"SELECT COUNT(*) 
+FROM claims c 
+JOIN policies p ON c.pol_no = p.pol_no 
+JOIN holders h ON p.holder_id = h.holder_id 
+WHERE c.fraud_ind = 'T' AND h.segment_cd = 'SB'",
+insurance,,0,i29,I2,local,qwen2.5-coder-7b-instruct,baseline,1,correct,171,42,1,1,3.31,"SELECT lob_cd 
+FROM claims 
+JOIN policies ON claims.pol_no = policies.pol_no 
+GROUP BY lob_cd 
+ORDER BY SUM(paid_cents) DESC 
+LIMIT 1",
+insurance,,0,i29,I2,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,631,42,1,1,4.63,"SELECT lob_cd 
+FROM claims 
+JOIN policies ON claims.pol_no = policies.pol_no 
+GROUP BY lob_cd 
+ORDER BY SUM(paid_cents) DESC 
+LIMIT 1",
+insurance,,0,i29,I2,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,484,55,1,1,4.54,"SELECT p.lob_cd, SUM(c.paid_cents) AS total_paid
+FROM claims c
+JOIN policies p ON c.pol_no = p.pol_no
+GROUP BY p.lob_cd
+ORDER BY total_paid DESC
+LIMIT 1",
+insurance,,0,i29,I2,local,qwen2.5-coder-7b-instruct,grounded,1,correct,1462,42,1,1,4.84,"SELECT lob_cd 
+FROM claims 
+JOIN policies ON claims.pol_no = policies.pol_no 
+GROUP BY lob_cd 
+ORDER BY SUM(paid_cents) DESC 
+LIMIT 1",
+insurance,,0,i30,I2,local,qwen2.5-coder-7b-instruct,baseline,0,wrong_result,174,60,1,1,5.75,"SELECT COUNT(*) 
+FROM claims 
+JOIN adjusters ON claims.adj_id = adjusters.adj_id 
+WHERE adjusters.team_cd = 'desk' AND strftime('%Y', claims.rpt_dt) = '2024' AND claims.clm_status = 'Closed'",
+insurance,,0,i30,I2,local,qwen2.5-coder-7b-instruct,sample_rows,1,correct,634,61,1,1,5.21,"SELECT COUNT(*) 
+FROM claims 
+JOIN adjusters ON claims.adj_id = adjusters.adj_id 
+WHERE adjusters.team_cd = 'DESK' AND strftime('%Y', claims.rpt_dt) = '2024' AND claims.clm_status = 'C'",
+insurance,,0,i30,I2,local,qwen2.5-coder-7b-instruct,values_dump,1,correct,487,61,1,1,5.34,"SELECT COUNT(*) 
+FROM claims 
+JOIN adjusters ON claims.adj_id = adjusters.adj_id 
+WHERE adjusters.team_cd = 'DESK' AND claims.clm_status = 'C' AND strftime('%Y', claims.rpt_dt) = '2024'",
+insurance,,0,i30,I2,local,qwen2.5-coder-7b-instruct,grounded,0,wrong_result,1471,52,1,1,5.92,"SELECT COUNT(*) 
+FROM claims 
+JOIN adjusters ON claims.adj_id = adjusters.adj_id 
+WHERE adjusters.team_cd = 'DESK' AND strftime('%Y', claims.rpt_dt) = '2024'",
